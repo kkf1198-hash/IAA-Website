@@ -1,0 +1,1593 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>قاعدة بيانات IAA</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&amp;family=Reem+Kufi:wght@600&amp;family=Oswald:wght@600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#0B0D10;font-family:'Tajawal',system-ui,sans-serif}
+button,input{font-family:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid #C2A25B;outline-offset:2px}
+.fld{box-sizing:border-box;width:100%;min-height:44px;padding:0 14px;background:#0F1217;border:1px solid #2C343F;border-radius:8px;color:#E8E6E1;font-size:15px}
+.fld::placeholder{color:#7A818B}
+.btn-gold{min-height:44px;padding:0 22px;border-radius:8px;border:1px solid #C2A25B;background:#C2A25B;color:#0B0D10;font-weight:700;font-size:15px;cursor:pointer}
+.btn-gold:hover{background:#D2B570}
+.btn-ghost{min-height:48px;padding:0 28px;border-radius:8px;border:1px solid #C2A25B;background:transparent;color:#C2A25B;font-family:'IBM Plex Mono','Tajawal',monospace;font-size:15px;letter-spacing:1px;cursor:pointer}
+.btn-ghost:hover{background:#C2A25B;color:#0B0D10}
+article,[role="dialog"]{overflow-wrap:anywhere;line-height:1.6}
+.clamp3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.6}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.fx{animation:fadeUp .9s ease both}
+.d1{animation-delay:.2s}.d2{animation-delay:.7s}.d3{animation-delay:1.3s}.d4{animation-delay:1.9s}.d5{animation-delay:2.5s}
+@media (max-width: 560px){.gside{display:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.fade25{animation:fadeIn 2.6s ease both}
+@keyframes wave{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{opacity:.3}}
+@keyframes bar{from{width:0}to{width:100%}}
+.spin{animation:spin 90s linear infinite}
+.pulse{animation:pulse 1.6s ease-in-out infinite}
+.bar{animation:bar 1.4s ease-in-out both}
+button{transition:filter .15s,background .15s,color .15s}
+button:hover{filter:brightness(1.12)}
+.card-h{transition:border-color .2s,transform .2s,box-shadow .2s}
+.card-h:hover{border-color:#C2A25B !important;transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.brk{position:absolute;width:34px;height:34px;border:0 solid rgba(194,162,91,.75);pointer-events:none}
+.tl{top:20px;left:20px;border-top-width:1px;border-left-width:1px}
+.tr{top:20px;right:20px;border-top-width:1px;border-right-width:1px}
+.bl{bottom:20px;left:20px;border-bottom-width:1px;border-left-width:1px}
+.br{bottom:20px;right:20px;border-bottom-width:1px;border-right-width:1px}
+@media (prefers-reduced-motion: reduce){.fade25{animation:none}.wv{animation:none !important;transform:scaleY(.6)}.fx,.spin,.pulse{animation:none}.bar{animation:none;width:100%}.card-h:hover{transform:none}}
+</style>
+</helmet>
+<div dir="rtl" onClick="{{ rootClick }}" onMouseOver="{{ rootHover }}" style="position: relative; min-height: 820px; overflow: hidden; box-sizing: border-box; background: radial-gradient(ellipse at 50% -8%, rgba(194,162,91,0.11), transparent 55%), repeating-linear-gradient(0deg, rgba(255,255,255,0.016) 0 1px, transparent 1px 44px), repeating-linear-gradient(90deg, rgba(255,255,255,0.016) 0 1px, transparent 1px 44px), #0B0D10; color: #E8E6E1; font-family: 'Tajawal', system-ui, sans-serif">
+
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.06) 0 1px, transparent 1px 3px)"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 62%, rgba(0,0,0,0.5))"></div>
+<div class="brk tl" aria-hidden="true"></div><div class="brk tr" aria-hidden="true"></div><div class="brk bl" aria-hidden="true"></div><div class="brk br" aria-hidden="true"></div>
+<div aria-hidden="true" style="position: absolute; bottom: 24px; left: 64px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 2px; color: rgba(232,230,225,0.14); pointer-events: none; direction: ltr">CONFIDENTIAL - IAA INTERNAL DATABASE</div>
+
+
+<sc-if value="{{ isSplash }}" hint-placeholder-val="{{ true }}">
+<main style="position: relative; min-height: 820px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 64px 24px 80px; text-align: center">
+<span aria-hidden="true" style="position: absolute; top: 30px; left: 64px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 2px; color: #7A818B; direction: ltr">SECTOR // LOS SANTOS</span>
+<span aria-hidden="true" style="position: absolute; top: 30px; right: 64px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 2px; color: #7A818B; direction: ltr">CLEARANCE // LEVEL 5</span>
+<span aria-hidden="true" style="position: absolute; bottom: 26px; right: 64px; display: flex; align-items: center; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 2px; color: #7A818B; direction: ltr"><span class="pulse" style="width: 7px; height: 7px; border-radius: 50%; background: #E5574B"></span>SESSION MONITORED</span>
+<div style="{{ fadeStyle }}">
+<div style="position: relative; width: 304px; height: 304px; display: flex; align-items: center; justify-content: center">
+<div class="spin" aria-hidden="true" style="position: absolute; inset: 0; border-radius: 50%; border: 1px dashed rgba(194,162,91,0.45)"></div>
+<div aria-hidden="true" style="position: absolute; inset: 16px; border-radius: 50%; border: 1px solid rgba(194,162,91,0.16)"></div>
+<div style="position: relative; width: 240px; height: 240px; border-radius: 50%; overflow: hidden; background: #000; box-shadow: 0 0 0 1px #2A2F38, 0 0 80px rgba(194,162,91,0.16)">
+<img src="./assets/221c304244d6be00b9c7f74159a74cbb.webp" alt="شعار وكالة الشؤون الدولية IAA" style="width: 100%; height: 100%; object-fit: cover; display: block">
+</div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+<span style="font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 72px; line-height: 1; letter-spacing: 14px; color: #E8E6E1; direction: ltr">IAA</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 3px; color: #E8E6E1; direction: ltr">INTERNATIONAL AFFAIRS AGENCY</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 3px; color: #C2A25B; direction: ltr">— UNITED STATES OF AMERICA —</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 620px">
+<h1 style="margin: 0; font-family: 'Reem Kufi', 'Tajawal', sans-serif; font-weight: 600; font-size: 28px; line-height: 1.5; color: #C2A25B">وكالة الشؤون الدولية (IAA) - فرع لوس سانتوس</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.9; color: #E8E6E1">الظلال التي تحمي المدينة.. نحن نرى ما لا يُرى، ونعمل حيث لا يصل الآخرون.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #8E949C">تنبيه: هذا النظام مخصص للعملاء المصرح لهم فقط، ويتم تتبع كافة العمليات داخله.</p>
+</div>
+</div>
+<button type="button" class="btn-ghost" onClick="{{ goLogin }}" data-sfx="click" disabled="{{ btnDisabled }}" aria-hidden="{{ btnHidden }}" style="{{ btnStyle }}">[ المتابعة لتسجيل الدخول / ACCESS TERMINAL ]</button>
+</main>
+</sc-if>
+
+<sc-if value="{{ isLogin }}" hint-placeholder-val="{{ false }}">
+<main style="min-height: 820px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 48px 20px 72px">
+<sc-if value="{{ notAuthing }}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{ doLogin }}" style="width: 100%; max-width: 400px; box-sizing: border-box; background: #14181F; border: 1px solid #232A33; border-radius: 14px; padding: 32px 28px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<div style="position: relative; width: 88px; height: 88px; border-radius: 50%; overflow: hidden; border: 1px solid #C2A25B">
+<img src="./assets/221c304244d6be00b9c7f74159a74cbb.webp" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block">
+</div>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 3px; color: #C2A25B; direction: ltr">RESTRICTED ACCESS</span>
+<h1 style="margin: 0; font-size: 24px; font-weight: 700">بوابة الدخول</h1>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="agent-id" style="font-size: 14px; color: #8E949C">الكود الوظيفي <span style="font-family: 'IBM Plex Mono', monospace; direction: ltr; unicode-bidi: isolate">(Agent ID)</span></label>
+<input id="agent-id" name="id" type="text" autocomplete="off" class="fld" placeholder="مثال: AGT-017" style="direction: ltr; text-align: left; font-family: 'IBM Plex Mono', monospace">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="access-code" style="font-size: 14px; color: #8E949C">كلمة المرور السرية <span style="font-family: 'IBM Plex Mono', monospace; direction: ltr; unicode-bidi: isolate">(Access Code)</span></label>
+<input id="access-code" name="code" type="password" autocomplete="off" class="fld" style="direction: ltr; text-align: left; font-family: 'IBM Plex Mono', monospace">
+</div>
+<sc-if value="{{ loginError }}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="font-size: 14px; color: #E5574B; border: 1px solid #5A2A26; background: #1C1213; border-radius: 8px; padding: 10px 14px">أدخل الكود الوظيفي وكلمة المرور للمتابعة.</div>
+</sc-if>
+<button type="submit" class="btn-gold" data-sfx="none" style="font-family: 'IBM Plex Mono', monospace; letter-spacing: 2px">ENTER</button>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #7A818B; text-align: center">نسخة تجريبية: أدخل أي بيانات للدخول. ابدأ الكود بـ CMD للدخول بصلاحية القيادة.</p>
+</form>
+</sc-if>
+<sc-if value="{{ isAuthing }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="width: 100%; max-width: 400px; box-sizing: border-box; background: #14181F; border: 1px solid #232A33; border-radius: 14px; padding: 40px 28px; display: flex; flex-direction: column; gap: 22px; text-align: center">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 3px; color: #C2A25B; direction: ltr">VERIFYING CLEARANCE</span>
+<h1 style="margin: 0; font-size: 22px; font-weight: 700">جارٍ التحقق من هويتك</h1>
+<div style="height: 3px; background: #232A33; border-radius: 2px; overflow: hidden"><div class="bar" style="height: 100%; background: #C2A25B"></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8E949C; direction: ltr; text-align: left">
+<span class="fx d1">&gt; AGENT ID ........ OK</span>
+<span class="fx d2">&gt; ACCESS CODE ..... OK</span>
+<span class="fx d3">&gt; LOGGING SESSION . ACTIVE</span>
+</div>
+</div>
+</sc-if>
+</main>
+</sc-if>
+
+<sc-if value="{{ isApp }}" hint-placeholder-val="{{ false }}">
+<div style="box-sizing: border-box; padding: 0 20px 72px">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0">
+<div style="display: flex; align-items: center; gap: 14px">
+<div style="position: relative; width: 44px; height: 44px; flex: none; border-radius: 50%; overflow: hidden; border: 1px solid #C2A25B">
+<img src="./assets/221c304244d6be00b9c7f74159a74cbb.webp" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block">
+</div>
+<div style="display: flex; flex-direction: column; gap: 1px">
+<span style="font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: 4px; line-height: 1.1; direction: ltr; text-align: right">IAA</span>
+<span style="font-size: 13px; color: #8E949C">قاعدة البيانات الداخلية</span>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<div style="display: flex; align-items: center; gap: 10px; background: #14181F; border: 1px solid #232A33; border-radius: 10px; padding: 0 14px; min-height: 44px">
+<span style="font-size: 13px; color: #8E949C">العميل</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; color: #E8E6E1; direction: ltr">{{ userId }}</span>
+<span style="font-size: 12px; padding: 3px 10px; border-radius: 999px; border: 1px solid #C2A25B; color: #C2A25B">{{ roleLabel }}</span>
+</div>
+<sc-if value="{{ isCommand }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ cycleCity }}" data-sfx="alert" aria-label="تغيير حالة المدينة" style="{{ cityBtnStyle }}">
+<span style="font-size: 13px; color: #8E949C">حالة المدينة</span>
+<span style="{{ cityDotStyle }}"></span>
+<span style="font-size: 15px; font-weight: 700">{{ cityLabel }}</span>
+</button>
+</sc-if>
+<sc-if value="{{ isAgent }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 10px; background: #14181F; border: 1px solid #232A33; border-radius: 10px; padding: 0 14px; min-height: 44px">
+<span style="font-size: 13px; color: #8E949C">حالة المدينة</span>
+<span style="{{ cityDotStyle }}"></span>
+<span style="font-size: 15px; font-weight: 700">{{ cityLabel }}</span>
+</div>
+</sc-if>
+<button type="button" onClick="{{ logout }}" data-sfx="close" style="min-height: 44px; padding: 0 20px; border-radius: 10px; border: 1px solid #E5574B; background: #E5574B; color: #0B0D10; font-size: 15px; font-weight: 700; cursor: pointer">خروج</button>
+</div>
+</header>
+<div aria-hidden="true" style="height: 1px; background: linear-gradient(90deg, transparent, #C2A25B, transparent); opacity: 0.6"></div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 3px; color: #8E949C; direction: ltr; text-align: right">AGENT {{ userId }} // SESSION ACTIVE</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px">
+<sc-for list="{{ stats }}" as="st" hint-placeholder-count="4">
+<div style="background: #14181F; border: 1px solid #232A33; border-radius: 12px; padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 15px; color: #E8E6E1">{{ st.label }}</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 2px; color: #8E949C; direction: ltr; text-align: right">{{ st.eyebrow }}</span>
+</div>
+<span style="{{ st.valStyle }}">{{ st.value }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<nav aria-label="أقسام النظام" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ navItems }}" as="n" hint-placeholder-count="5">
+<button type="button" onClick="{{ n.pick }}" data-sfx="nav" style="{{ n.style }}">{{ n.label }}</button>
+</sc-for>
+</nav>
+
+<sc-if value="{{ secAgents }}" hint-placeholder-val="{{ true }}">
+<section class="fx" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 3px; color: #C2A25B; direction: ltr; text-align: right">IAA ROSTER</span>
+<h2 style="margin: 0; font-size: 26px; font-weight: 700">الهيكل التنظيمي للعملاء والموظفين</h2>
+<span style="font-size: 15px; color: #8E949C">{{ agentsCount }} عميل في الخدمة · {{ vacantCount }} منصب شاغر</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px">
+<sc-for list="{{ roster }}" as="a" hint-placeholder-count="6">
+<sc-if value="{{ a.isHeader }}" hint-placeholder-val="{{ false }}">
+<div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 2px; padding-top: 14px; border-top: 1px solid #232A33">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 3px; color: #C2A25B; direction: ltr; text-align: right">{{ a.eyebrow }}</span>
+<h3 style="margin: 0; font-size: 21px; font-weight: 700">{{ a.title }}</h3>
+</div>
+</sc-if>
+<sc-if value="{{ a.isCard }}" hint-placeholder-val="{{ true }}">
+<article class="card-h" style="{{ a.cardStyle }}">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 18px; font-weight: 500; color: #C2A25B; direction: ltr; padding: 2px 12px; border: 1px solid rgba(194,162,91,0.4); border-radius: 6px">{{ a.code }}</span>
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="{{ a.dotStyle }}"></span>
+<span style="font-size: 13px">{{ a.statusLabel }}</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+<span style="font-size: 18px; font-weight: 700; color: #E8E6E1; direction: ltr; text-align: right">{{ a.name }}</span>
+<span style="font-size: 14px; color: #B9BDC2; direction: ltr; text-align: right">{{ a.rank }}</span>
+</div>
+<sc-if value="{{ a.hasRole }}" hint-placeholder-val="{{ false }}">
+<span style="align-self: flex-start; font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 1px solid #C2A25B; color: #C2A25B">★ {{ a.role }}</span>
+</sc-if>
+<sc-if value="{{ a.canOpen }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ a.open }}" data-sfx="open" aria-label="عرض ملف العميل" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; border-radius: 8px; border: 1px solid #3A4350; background: transparent; color: #E8E6E1; font-size: 13px; cursor: pointer">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C2A25B" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4"></path><path d="M9 12h6M9 16h6"></path></svg>
+<span>عرض الملف / VIEW DOSSIER</span>
+</button>
+</sc-if>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid #232A33">
+<span style="font-size: 13px; color: #8E949C; direction: ltr">{{ a.wing }}</span>
+<sc-if value="{{ a.canManage }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 6px">
+<button type="button" onClick="{{ a.toggle }}" aria-label="تبديل حالة العميل" style="min-height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid #2C343F; background: transparent; color: #E8E6E1; font-size: 13px; cursor: pointer">الحالة</button>
+<button type="button" onClick="{{ a.remove }}" aria-label="حذف العميل" style="min-height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid #5A2A26; background: transparent; color: #E5574B; font-size: 13px; cursor: pointer">حذف</button>
+</div>
+</sc-if>
+</div>
+</article>
+</sc-if>
+</sc-for>
+</div>
+<sc-if value="{{ isCommand }}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{ addAgent }}" style="background: #14181F; border: 1px solid #232A33; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700">إضافة موظف جديد <span style="font-size: 12px; color: #C2A25B; font-weight: 400">(القيادة فقط)</span></h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="ag-code" style="font-size: 13px; color: #8E949C">الكود (Badge)</label><input id="ag-code" name="code" type="text" class="fld" placeholder="A-21" style="direction: ltr; text-align: left"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="ag-name" style="font-size: 13px; color: #8E949C">الاسم</label><input id="ag-name" name="name" type="text" class="fld" style="direction: ltr; text-align: left"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="ag-rank" style="font-size: 13px; color: #8E949C">الرتبة</label><input id="ag-rank" name="rank" type="text" class="fld" style="direction: ltr; text-align: left"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="ag-role" style="font-size: 13px; color: #8E949C">المنصب الإضافي (اختياري)</label><input id="ag-role" name="role" type="text" class="fld"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="ag-group" style="font-size: 13px; color: #8E949C">المجموعة</label><select id="ag-group" name="group" class="fld"><option value="hc">القيادة العليا</option><option value="off">الضباط والمشرفون</option><option value="ops" selected="">العملاء الميدانيون</option></select></div>
+<button type="submit" class="btn-gold" data-sfx="ok">إضافة</button>
+</div>
+</form>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{ secOps }}" hint-placeholder-val="{{ false }}">
+<section class="fx" style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 3px; color: #C2A25B; direction: ltr; text-align: right">ACTIVE TASKS</span>
+<h2 style="margin: 0; font-size: 26px; font-weight: 700">المهام</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px">
+<sc-for list="{{ ops }}" as="o" hint-placeholder-count="3">
+<article class="card-h" style="background: #14181F; border: 1px solid #232A33; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<sc-if value="{{ o.img }}" hint-placeholder-val="{{ false }}"><img src="{{ o.img }}" alt="" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-radius: 8px"></sc-if>
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+<h3 style="margin: 0; font-size: 19px; font-weight: 700">{{ o.name }}</h3>
+<span style="flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 2px; padding: 4px 8px; border: 2px solid #E5574B; color: #E5574B; border-radius: 4px; direction: ltr">TOP SECRET</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; color: #8E949C">الهدف</span>
+<p class="clamp3" style="margin: 0; font-size: 15px">{{ o.goal }}</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding-top: 12px; border-top: 1px solid #232A33">
+<span style="font-size: 12px; color: #8E949C">العملاء المكلفون</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #C2A25B; direction: ltr; text-align: right">{{ o.agents }}</span>
+</div>
+<button type="button" onClick="{{ o.show }}" data-sfx="open" style="align-self: flex-start; min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #3A4350; background: transparent; color: #C2A25B; font-size: 13px; cursor: pointer">عرض التفاصيل ←</button>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{ opsEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 22px; text-align: center; font-size: 15px; color: #7A818B; border: 1px dashed #2C343F; border-radius: 12px">لا توجد مهام حالية. أنشئ مهمة رسمية من النموذج أدناه.</p></sc-if>
+
+<form onSubmit="{{ addOp }}" style="background: #14181F; border: 1px solid #232A33; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700">إنشاء مهمة رسمية</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="op-name" style="font-size: 13px; color: #8E949C">اسم العملية</label><input id="op-name" name="name" type="text" class="fld"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="op-goal" style="font-size: 13px; color: #8E949C">الهدف باختصار</label><input id="op-goal" name="goal" type="text" class="fld"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="op-agents" style="font-size: 13px; color: #8E949C">العملاء المكلفون</label><input id="op-agents" name="agents" type="text" class="fld" style="direction: ltr; text-align: left" placeholder="A-13, A-15"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label style="font-size: 13px; color: #8E949C">صورة (اختياري)</label><input name="photo" type="file" accept="image/*" aria-label="إضافة صورة" class="fld" style="padding: 9px 10px"></div>
+<button type="submit" class="btn-gold" data-sfx="ok">إنشاء</button>
+</div>
+</form>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ secCases }}" hint-placeholder-val="{{ false }}">
+<section class="fx" style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 3px; color: #C2A25B; direction: ltr; text-align: right">CASES &amp; OPERATIONS</span>
+<h2 style="margin: 0; font-size: 26px; font-weight: 700">القضايا والعمليات</h2>
+<span style="font-size: 15px; color: #8E949C">ملفات القضايا والعمليات التي يعمل عليها القطاع أو أنجزها.</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px">
+<sc-for list="{{ archive }}" as="r" hint-placeholder-count="3">
+<article class="card-h" style="background: #14181F; border: 1px solid #232A33; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; min-width: 0">
+<sc-if value="{{ r.img }}" hint-placeholder-val="{{ false }}"><img src="{{ r.img }}" alt="" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-bottom: 1px solid #2C343F"></sc-if>
+<sc-if value="{{ r.noImg }}" hint-placeholder-val="{{ true }}"><div style="aspect-ratio: 16 / 9; background: #0F1217; border-bottom: 1px dashed #2C343F; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #7A818B">[ صورة تذكارية من داخل اللعب ]</div></sc-if>
+<div style="padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700">{{ r.title }}</h3>
+<span style="flex: none; font-size: 12px; padding: 3px 10px; border-radius: 999px; background: #1B2A21; color: #6FCF8E">ملف</span>
+</div>
+<p class="clamp3" style="margin: 0; font-size: 15px; color: #B9BDC2">{{ r.summary }}</p>
+<button type="button" onClick="{{ r.show }}" data-sfx="open" style="align-self: flex-start; min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #3A4350; background: transparent; color: #C2A25B; font-size: 13px; cursor: pointer">عرض التفاصيل ←</button>
+</div>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{ archiveEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 22px; text-align: center; font-size: 15px; color: #7A818B; border: 1px dashed #2C343F; border-radius: 12px">لا توجد عمليات سابقة مسجّلة بعد.</p></sc-if>
+
+<form onSubmit="{{ addArchive }}" style="background: #14181F; border: 1px solid #232A33; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700">إضافة قضية أو عملية</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="ar-title" style="font-size: 13px; color: #8E949C">عنوان القضية أو العملية</label><input id="ar-title" name="title" type="text" class="fld"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="ar-summary" style="font-size: 13px; color: #8E949C">ملخص القضية أو العملية</label><input id="ar-summary" name="summary" type="text" class="fld"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label style="font-size: 13px; color: #8E949C">صورة (اختياري)</label><input name="photo" type="file" accept="image/*" aria-label="إضافة صورة" class="fld" style="padding: 9px 10px"></div>
+<button type="submit" class="btn-gold" data-sfx="ok">إضافة</button>
+</div>
+</form>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ secInformants }}" hint-placeholder-val="{{ false }}">
+<section class="fx" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 3px; color: #C2A25B; direction: ltr; text-align: right">INFORMANTS &amp; CONTACTS</span>
+<h2 style="margin: 0; font-size: 26px; font-weight: 700">المخبرون والمتعاونون</h2>
+<span style="font-size: 15px; color: #8E949C">المصادر البشرية التي يتعامل معها العملاء في المدينة.</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px">
+<sc-for list="{{ informants }}" as="i" hint-placeholder-count="4">
+<article class="card-h" style="background: #14181F; border: 1px solid #232A33; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 14px">
+<sc-if value="{{ i.img }}" hint-placeholder-val="{{ false }}"><img src="{{ i.img }}" alt="" style="width: 52px; height: 52px; flex: none; border-radius: 50%; object-fit: cover"></sc-if>
+<sc-if value="{{ i.noImg }}" hint-placeholder-val="{{ true }}"><div style="width: 52px; height: 52px; flex: none; border-radius: 50%; background: #0F1217; border: 1px dashed #3A4350; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #7A818B; text-align: center; line-height: 1.2">صورة</div></sc-if>
+<span style="font-size: 18px; font-weight: 700">{{ i.alias }}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; color: #8E949C">مجال العمل والفائدة</span>
+<p class="clamp3" style="margin: 0; font-size: 15px">{{ i.field }}</p>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid #232A33">
+<span style="font-size: 13px; color: #8E949C">العميل المسؤول</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #C2A25B; direction: ltr">{{ i.handler }}</span>
+</div>
+<button type="button" onClick="{{ i.show }}" data-sfx="open" style="align-self: flex-start; min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #3A4350; background: transparent; color: #C2A25B; font-size: 13px; cursor: pointer">عرض التفاصيل ←</button>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{ informantsEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 22px; text-align: center; font-size: 15px; color: #7A818B; border: 1px dashed #2C343F; border-radius: 12px">لا يوجد مخبرون مسجّلون بعد. أضف أول مخبر من النموذج أدناه.</p></sc-if>
+
+<form onSubmit="{{ addInformant }}" style="background: #14181F; border: 1px solid #232A33; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700">إضافة مخبر جديد</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="in-alias" style="font-size: 13px; color: #8E949C">الاسم أو اللقب</label><input id="in-alias" name="alias" type="text" class="fld"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="in-field" style="font-size: 13px; color: #8E949C">مجال عمله</label><input id="in-field" name="field" type="text" class="fld"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="in-handler" style="font-size: 13px; color: #8E949C">العميل المسؤول</label><input id="in-handler" name="handler" type="text" class="fld" style="direction: ltr; text-align: left"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label style="font-size: 13px; color: #8E949C">صورة (اختياري)</label><input name="photo" type="file" accept="image/*" aria-label="إضافة صورة" class="fld" style="padding: 9px 10px"></div>
+<button type="submit" class="btn-gold" data-sfx="ok">إضافة</button>
+</div>
+</form>
+</section>
+</sc-if>
+
+<sc-if value="{{ secHotspots }}" hint-placeholder-val="{{ false }}">
+<section class="fx" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 3px; color: #C2A25B; direction: ltr; text-align: right">SUSPICIOUS PLACES</span>
+<h2 style="margin: 0; font-size: 26px; font-weight: 700">الأماكن المشبوهة</h2>
+<span style="font-size: 15px; color: #8E949C">الأماكن المشبوهة التي اكتشفها العملاء أثناء اللعب.</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px">
+<sc-for list="{{ hotspots }}" as="h" hint-placeholder-count="3">
+<article class="card-h" style="background: #14181F; border: 1px solid #232A33; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; min-width: 0">
+<sc-if value="{{ h.img }}" hint-placeholder-val="{{ false }}"><img src="{{ h.img }}" alt="" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-bottom: 1px solid #2C343F"></sc-if>
+<sc-if value="{{ h.noImg }}" hint-placeholder-val="{{ true }}"><div style="aspect-ratio: 16 / 9; background: #0F1217; border-bottom: 1px dashed #2C343F; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #7A818B">[ صورة المكان ]</div></sc-if>
+<div style="padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700">{{ h.place }}</h3>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; color: #8E949C">الموقع التقريبي</span>
+<span style="font-size: 15px">{{ h.area }}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; padding-top: 12px; border-top: 1px solid #232A33">
+<span style="font-size: 12px; color: #8E949C">سبب المراقبة</span>
+<span class="clamp3" style="font-size: 15px">{{ h.reason }}</span>
+</div>
+<button type="button" onClick="{{ h.show }}" data-sfx="open" style="align-self: flex-start; min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #3A4350; background: transparent; color: #C2A25B; font-size: 13px; cursor: pointer">عرض التفاصيل ←</button>
+</div>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{ hotspotsEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 22px; text-align: center; font-size: 15px; color: #7A818B; border: 1px dashed #2C343F; border-radius: 12px">لا توجد أماكن مشبوهة مسجّلة بعد. أضف أول مكان من النموذج أدناه.</p></sc-if>
+
+<form onSubmit="{{ addHotspot }}" style="background: #14181F; border: 1px solid #232A33; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700">إضافة مكان مشبوه</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="hs-place" style="font-size: 13px; color: #8E949C">المكان</label><input id="hs-place" name="place" type="text" class="fld"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="hs-area" style="font-size: 13px; color: #8E949C">الموقع التقريبي</label><input id="hs-area" name="area" type="text" class="fld"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="hs-reason" style="font-size: 13px; color: #8E949C">سبب المراقبة</label><input id="hs-reason" name="reason" type="text" class="fld"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label style="font-size: 13px; color: #8E949C">صورة (اختياري)</label><input name="photo" type="file" accept="image/*" aria-label="إضافة صورة" class="fld" style="padding: 9px 10px"></div>
+<button type="submit" class="btn-gold" data-sfx="ok">إضافة</button>
+</div>
+</form>
+</section>
+</sc-if>
+
+<sc-if value="{{ secTargets }}" hint-placeholder-val="{{ false }}">
+<section class="fx" style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 3px; color: #C2A25B; direction: ltr; text-align: right">HIGH VALUE TARGETS</span>
+<h2 style="margin: 0; font-size: 26px; font-weight: 700">الأهداف المطلوبة</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px">
+<sc-for list="{{ targets }}" as="t" hint-placeholder-count="3">
+<article class="card-h" style="background: #14181F; border: 1px solid #232A33; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 14px">
+<sc-if value="{{ t.img }}" hint-placeholder-val="{{ false }}"><img src="{{ t.img }}" alt="" style="width: 52px; height: 52px; flex: none; border-radius: 8px; object-fit: cover"></sc-if>
+<sc-if value="{{ t.noImg }}" hint-placeholder-val="{{ true }}"><div style="width: 52px; height: 52px; flex: none; border-radius: 8px; background: #0F1217; border: 1px dashed #3A4350; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #7A818B">صورة</div></sc-if>
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<span style="font-size: 18px; font-weight: 700">{{ t.alias }}</span>
+<span style="{{ t.dangerStyle }}">خطورة {{ t.danger }}</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; padding-top: 12px; border-top: 1px solid #232A33">
+<span style="font-size: 12px; color: #8E949C">الأوصاف</span>
+<p class="clamp3" style="margin: 0; font-size: 15px">{{ t.desc }}</p>
+</div>
+<button type="button" onClick="{{ t.show }}" data-sfx="open" style="align-self: flex-start; min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #3A4350; background: transparent; color: #C2A25B; font-size: 13px; cursor: pointer">عرض التفاصيل ←</button>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{ targetsEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 22px; text-align: center; font-size: 15px; color: #7A818B; border: 1px dashed #2C343F; border-radius: 12px">لا توجد أهداف مسجّلة بعد.</p></sc-if>
+
+<form onSubmit="{{ addTarget }}" style="background: #14181F; border: 1px solid #232A33; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700">إضافة هدف</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="tg-alias" style="font-size: 13px; color: #8E949C">اللقب</label><input id="tg-alias" name="alias" type="text" class="fld"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="tg-desc" style="font-size: 13px; color: #8E949C">الأوصاف</label><input id="tg-desc" name="desc" type="text" class="fld"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="tg-danger" style="font-size: 13px; color: #8E949C">درجة الخطورة (عالية أو متوسطة)</label><input id="tg-danger" name="danger" type="text" class="fld" placeholder="عالية"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label style="font-size: 13px; color: #8E949C">صورة (اختياري)</label><input name="photo" type="file" accept="image/*" aria-label="إضافة صورة" class="fld" style="padding: 9px 10px"></div>
+<button type="submit" class="btn-gold" data-sfx="ok">إضافة</button>
+</div>
+</form>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 3px; color: #C2A25B; direction: ltr; text-align: right">MARKED VEHICLES</span>
+<h2 style="margin: 0; font-size: 26px; font-weight: 700">المركبات المشبوهة</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px">
+<sc-for list="{{ vehicles }}" as="v" hint-placeholder-count="3">
+<article class="card-h" style="background: #14181F; border: 1px solid #232A33; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; min-width: 0">
+<sc-if value="{{ v.img }}" hint-placeholder-val="{{ false }}"><img src="{{ v.img }}" alt="" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-bottom: 1px solid #2C343F"></sc-if>
+<sc-if value="{{ v.noImg }}" hint-placeholder-val="{{ true }}"><div style="aspect-ratio: 16 / 9; background: #0F1217; border-bottom: 1px dashed #2C343F; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #7A818B">[ صورة السيارة ]</div></sc-if>
+<div style="padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+<h3 style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 18px; font-weight: 500; direction: ltr">{{ v.model }}</h3>
+<span style="font-size: 14px; color: #C2A25B">{{ v.color }}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; color: #8E949C">التعديلات</span>
+<span class="clamp3" style="font-size: 15px">{{ v.mods }}</span>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid #232A33">
+<span style="font-size: 13px; color: #8E949C">يقودها</span>
+<span style="font-size: 15px">{{ v.driver }}</span>
+</div>
+<button type="button" onClick="{{ v.show }}" data-sfx="open" style="align-self: flex-start; min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #3A4350; background: transparent; color: #C2A25B; font-size: 13px; cursor: pointer">عرض التفاصيل ←</button>
+</div>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{ vehiclesEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 22px; text-align: center; font-size: 15px; color: #7A818B; border: 1px dashed #2C343F; border-radius: 12px">لا توجد مركبات مسجّلة بعد.</p></sc-if>
+
+<form onSubmit="{{ addVehicle }}" style="background: #14181F; border: 1px solid #232A33; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700">إضافة مركبة</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="vh-model" style="font-size: 13px; color: #8E949C">الطراز</label><input id="vh-model" name="model" type="text" class="fld" style="direction: ltr; text-align: left"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="vh-color" style="font-size: 13px; color: #8E949C">اللون</label><input id="vh-color" name="color" type="text" class="fld"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="vh-mods" style="font-size: 13px; color: #8E949C">التعديلات</label><input id="vh-mods" name="mods" type="text" class="fld"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="vh-driver" style="font-size: 13px; color: #8E949C">من يقودها</label><input id="vh-driver" name="driver" type="text" class="fld"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label style="font-size: 13px; color: #8E949C">صورة (اختياري)</label><input name="photo" type="file" accept="image/*" aria-label="إضافة صورة" class="fld" style="padding: 9px 10px"></div>
+<button type="submit" class="btn-gold" data-sfx="ok">إضافة</button>
+</div>
+</form>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ secWanted }}" hint-placeholder-val="{{ false }}">
+<section class="fx" style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 3px; color: #C2A25B; direction: ltr; text-align: right">IAA – WANTED PERSONS DIVISION</span>
+<h2 style="margin: 0; font-size: 26px; font-weight: 700">المطلوبون للعدالة</h2>
+<span style="font-size: 15px; color: #8E949C">قسم المطلوبين · وكالة الشؤون الدولية (IAA)</span>
+</div>
+<div style="display: flex; align-items: center; gap: 10px">
+<button type="button" onClick="{{ wPrev }}" disabled="{{ wPrevDisabled }}" data-sfx="nav" aria-label="المطلوب السابق" style="{{ wPrevStyle }}">→</button>
+<span style="min-width: 64px; text-align: center; font-size: 15px; color: #B9BDC2">{{ wCounter }}</span>
+<button type="button" onClick="{{ wNext }}" disabled="{{ wNextDisabled }}" data-sfx="nav" aria-label="المطلوب التالي" style="{{ wNextStyle }}">←</button>
+</div>
+</div>
+<sc-for list="{{ wantedList }}" as="w" hint-placeholder-count="2">
+<article style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px; align-items: start; background: #14181F; border: 1px solid #4A3F24; border-radius: 12px; padding: 24px">
+<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<img src="{{ w.img }}" alt="نشرة مطلوب للعدالة: {{ w.name }}" style="width: 100%; max-width: 420px; height: auto; display: block; align-self: center; border-radius: 8px; border: 1px solid #2C343F">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #8E949C; direction: ltr; text-align: center">CASE NO. {{ w.caseNo }}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; padding: 5px 14px; border-radius: 999px; background: #E3C26B; color: #14110A">{{ w.rankLabel }}</span>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #F29BA0; padding: 5px 14px; border-radius: 999px; background: rgba(214,58,58,0.14)"><span style="width: 10px; height: 10px; border-radius: 50%; background: #D63A3A"></span>{{ w.statusLine }}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h3 style="margin: 0; font-size: 32px; font-weight: 700; line-height: 1.4; color: #F2E9D0">{{ w.name }}</h3>
+<span style="font-family: 'Oswald', sans-serif; font-size: 18px; letter-spacing: 2px; color: #C2A25B; direction: ltr; text-align: right">{{ w.nameEn }}</span>
+</div>
+<sc-if value="{{ w.a1t }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; font-weight: 700; color: #C2A25B">{{ w.a1t }}</span><p style="margin: 0; font-size: 16px; line-height: 1.9; color: #D6D3CC; overflow-wrap: break-word; white-space: pre-line">{{ w.a1 }}</p></div></sc-if>
+<div style="display: flex; flex-direction: column; gap: 8px; background: #0F1217; border: 1px solid #2C343F; border-radius: 10px; padding: 16px">
+<span style="font-size: 14px; font-weight: 700; color: #C2A25B">{{ w.factsTitle }}</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 12px; color: #8E949C">{{ w.f1l }}</span><span style="font-size: 16px; overflow-wrap: break-word">{{ w.f1v }}</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 12px; color: #8E949C">{{ w.f2l }}</span><span style="font-size: 16px; overflow-wrap: break-word">{{ w.f2v }}</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 12px; color: #8E949C">{{ w.f3l }}</span><span style="font-size: 16px; overflow-wrap: break-word">{{ w.f3v }}</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 12px; color: #8E949C">{{ w.f4l }}</span><span style="font-size: 16px; overflow-wrap: break-word">{{ w.f4v }}</span></div>
+</div>
+</div>
+<sc-if value="{{ w.b1t }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; font-weight: 700; color: #C2A25B">{{ w.b1t }}</span><p style="margin: 0; font-size: 16px; line-height: 1.9; color: #D6D3CC; overflow-wrap: break-word; white-space: pre-line">{{ w.b1 }}</p></div></sc-if>
+<sc-if value="{{ w.b2t }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; font-weight: 700; color: #C2A25B">{{ w.b2t }}</span><p style="margin: 0; font-size: 16px; line-height: 1.9; color: #D6D3CC; overflow-wrap: break-word; white-space: pre-line">{{ w.b2 }}</p></div></sc-if>
+<sc-if value="{{ w.b3t }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; font-weight: 700; color: #C2A25B">{{ w.b3t }}</span><p style="margin: 0; font-size: 16px; line-height: 1.9; color: #D6D3CC; overflow-wrap: break-word; white-space: pre-line">{{ w.b3 }}</p></div></sc-if>
+<sc-if value="{{ w.warn }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 8px; background: rgba(214,58,58,0.08); border: 1px solid rgba(214,58,58,0.45); border-radius: 10px; padding: 16px">
+<span style="font-size: 14px; font-weight: 700; color: #F29BA0">خامساً: تحذير أمني</span>
+<p style="margin: 0; font-size: 16px; line-height: 1.9; color: #E8E6E1; overflow-wrap: break-word; white-space: pre-line">{{ w.warn }}</p>
+<sc-if value="{{ w.warnStrong }}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 16px; line-height: 1.9; font-weight: 700; color: #F29BA0; overflow-wrap: break-word">{{ w.warnStrong }}</p></sc-if>
+</div></sc-if>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #8E949C; direction: ltr; text-align: right">{{ w.tagLine }}</span>
+</div>
+</article>
+</sc-for>
+</section>
+</sc-if>
+
+<sc-if value="{{ secGear }}" hint-placeholder-val="{{ false }}">
+<section class="fx" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 3px; color: #C2A25B; direction: ltr; text-align: right">EQUIPMENT &amp; UPGRADES</span>
+<h2 style="margin: 0; font-size: 26px; font-weight: 700">العتاد والتطويرات</h2>
+<span style="font-size: 15px; color: #8E949C">{{ gActiveCount }} من {{ gTotal }} مستوى مُفعّل في الوكالة.</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; align-items: stretch">
+
+<article style="box-sizing: border-box; min-width: 0; background: #14181F; border: 1px solid #4A3F24; border-radius: 12px; padding: 26px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
+<span style="font-size: 13px; padding: 4px 14px; border-radius: 8px; border: 1px solid #3A4350; color: #B9BDC2">{{ gTier }}</span>
+<span style="{{ gPillStyle }}"><sc-if value="{{ gCheck }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6FCF8E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.7 2.7L16 9.8"></path></svg></sc-if><sc-if value="{{ gLockIcon }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="#E3B04B" aria-hidden="true"><path d="M8 10V8a4 4 0 0 1 8 0v2h.5A1.5 1.5 0 0 1 18 11.5v8a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19.5v-8A1.5 1.5 0 0 1 7.5 10zm2 0h4V8a2 2 0 0 0-4 0z"></path></svg></sc-if><sc-if value="{{ gNoCheck }}" hint-placeholder-val="{{ true }}"><span style="{{ gDotStyle }}"></span></sc-if><span style="{{ gStatusStyle }}">{{ gStatusText }}</span></span>
+</div>
+<h3 style="margin: 0; font-size: 30px; font-weight: 700; line-height: 1.4; color: #F2E9D0">{{ gName }}</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.8; color: #B9BDC2">{{ gDesc }}</p>
+
+<sc-if value="{{ gHasFunc }}" hint-placeholder-val="{{ true }}">
+<div style="background: #0F1217; border: 1px solid #2C343F; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 14px; font-weight: 700; color: #C2A25B">شرح الوظيفة</span>
+<p style="margin: 0; font-size: 15px; line-height: 1.9; color: #D6D3CC">{{ gFunc }}</p>
+<div style="display: flex; flex-direction: column; gap: 2px; padding-top: 10px; border-top: 1px solid #232A33">
+<span style="font-size: 12px; color: #8E949C">ما يضيفه هذا المستوى</span>
+<span style="font-size: 15px; line-height: 1.7; color: #E8E6E1">{{ gPerk }}</span>
+</div>
+</div>
+</sc-if>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; padding: 4px 0">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; color: #8E949C">تكلفة التطوير</span>
+<span style="font-family: 'Oswald', sans-serif; font-size: 28px; white-space: nowrap; color: #E3C26B; direction: ltr; text-align: right">{{ gCost }}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; color: #8E949C">مدة التركيب</span>
+<span style="{{ gHoursStyle }}"><span>{{ gHours }}</span><sc-if value="{{ gCheck }}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6FCF8E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.7 2.7L16 9.8"></path></svg></sc-if></span>
+</div>
+</div>
+
+<sc-if value="{{ gFundsRow }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 14px; border-top: 1px solid #232A33; font-size: 16px; color: #D6D3CC"><span>الأموال الإضافية المطلوبة</span><span style="font-family: 'Oswald', sans-serif; font-size: 20px; color: #F29BA0; direction: ltr">{{ gFundsNeed }}</span></div>
+</sc-if>
+<sc-if value="{{ gShowBtn }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ gUpgrade }}" disabled="{{ gBtnDisabled }}" data-sfx="ok" style="{{ gBtnStyle }}">{{ gBtnLabel }}</button>
+</sc-if>
+<sc-if value="{{ gShowDeposit }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ gDeposit }}" data-sfx="ok" style="align-self: flex-start; min-height: 40px; padding: 0 16px; border-radius: 8px; border: 1px solid #6FCF8E; background: transparent; color: #6FCF8E; font-size: 14px; cursor: pointer">إيداع 500 ألف دولار في خزينة الوكالة <span style="font-size: 12px; color: #8E949C">(القيادة فقط)</span></button>
+</sc-if>
+<sc-if value="{{ gLockNote }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid #232A33; color: #B9BDC2; font-size: 16px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B9BDC2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+<span>{{ gLockText }}</span>
+</div>
+</sc-if>
+
+<sc-if value="{{ isCommand }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ gStartEdit }}" style="align-self: flex-start; min-height: 40px; padding: 0 16px; border-radius: 8px; border: 1px solid #C2A25B; background: transparent; color: #C2A25B; font-size: 14px; cursor: pointer">تعديل المستوى <span style="font-size: 12px; color: #8E949C">(القيادة فقط)</span></button>
+</sc-if>
+
+<sc-if value="{{ gEditing }}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{ gSaveEdit }}" style="display: flex; flex-direction: column; gap: 12px; padding-top: 16px; border-top: 1px solid #232A33">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="g-name" style="font-size: 13px; color: #8E949C">اسم الصلاحية</label><input id="g-name" name="name" type="text" class="fld" defaultValue="{{ gName }}"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="g-desc" style="font-size: 13px; color: #8E949C">الوصف</label><textarea id="g-desc" name="desc" rows="3" class="fld" defaultValue="{{ gDesc }}" style="padding: 10px 14px; line-height: 1.7; resize: vertical"></textarea></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="g-desc2" style="font-size: 13px; color: #8E949C">الوصف بعد التفعيل (اختياري)</label><textarea id="g-desc2" name="descActive" rows="3" class="fld" defaultValue="{{ gDescActiveRaw }}" style="padding: 10px 14px; line-height: 1.7; resize: vertical"></textarea></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="g-func" style="font-size: 13px; color: #8E949C">شرح الوظيفة (اتركه فارغاً لإخفائه)</label><textarea id="g-func" name="func" rows="4" class="fld" defaultValue="{{ gFunc }}" style="padding: 10px 14px; line-height: 1.7; resize: vertical"></textarea></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="g-perk" style="font-size: 13px; color: #8E949C">ما يضيفه هذا المستوى</label><input id="g-perk" name="perk" type="text" class="fld" defaultValue="{{ gPerk }}"></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="g-cost" style="font-size: 13px; color: #8E949C">تكلفة التطوير ($)</label><input id="g-cost" name="cost" type="text" inputmode="numeric" class="fld" defaultValue="{{ gCostRaw }}" style="direction: ltr; text-align: left"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="g-hours" style="font-size: 13px; color: #8E949C">مدة التركيب (ساعات)</label><input id="g-hours" name="hours" type="text" inputmode="numeric" class="fld" defaultValue="{{ gHoursRaw }}" style="direction: ltr; text-align: left"></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="submit" class="btn-gold" data-sfx="ok">حفظ التعديلات</button>
+<button type="button" onClick="{{ gCancelEdit }}" style="min-height: 44px; padding: 0 22px; border-radius: 8px; border: 1px solid #3A4350; background: transparent; color: #E8E6E1; font-size: 15px; cursor: pointer">إلغاء</button>
+</div>
+</form>
+</sc-if>
+</article>
+
+<div style="position: relative; box-sizing: border-box; min-width: 0; min-height: 420px; overflow: hidden; border-radius: 12px; border: 1px solid #4A3F24; background: radial-gradient(ellipse at 50% 58%, rgba(227,194,107,0.14), transparent 62%), #0D1015">
+
+<div style="{{ gArtStyle }}">
+<div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center">
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 460px; max-width: 100%; height: 280px; transform: translate(-50%, -22%); background: radial-gradient(closest-side at 50% 55%, rgba(243,199,95,0.34), rgba(243,199,95,0.08) 70%, transparent)"></div>
+<div class="gside" style="position: absolute; left: 14px; top: 50%; transform: translateY(-150%); width: 96px; text-align: center; font-size: 14px; line-height: 1.7; color: #E3C26B">{{ gSideL }}</div>
+<div class="gside" style="position: absolute; right: 14px; top: 50%; transform: translateY(-150%); width: 96px; text-align: center; font-size: 14px; line-height: 1.7; color: #E3C26B">{{ gSideR }}</div>
+<svg aria-hidden="true" viewBox="0 0 200 260" style="position: absolute; left: 2%; top: 50%; width: 27%; max-width: 150px; height: auto; transform: translateY(-62%); opacity: 0.6"><g fill="rgba(227,194,107,0.10)" stroke="#E3C26B" stroke-opacity="0.55" stroke-width="1"><path d="M190 20 C130 8 70 40 14 118 C70 94 126 94 190 124Z"></path><path d="M190 72 C142 62 92 92 38 166 C92 144 142 144 190 174Z"></path><path d="M190 124 C152 118 112 144 70 206 C112 190 152 190 190 222Z"></path></g></svg>
+<svg aria-hidden="true" viewBox="0 0 200 260" style="position: absolute; right: 2%; top: 50%; width: 27%; max-width: 150px; height: auto; transform: translateY(-62%) scaleX(-1); opacity: 0.6"><g fill="rgba(227,194,107,0.10)" stroke="#E3C26B" stroke-opacity="0.55" stroke-width="1"><path d="M190 20 C130 8 70 40 14 118 C70 94 126 94 190 124Z"></path><path d="M190 72 C142 62 92 92 38 166 C92 144 142 144 190 174Z"></path><path d="M190 124 C152 118 112 144 70 206 C112 190 152 190 190 222Z"></path></g></svg>
+<svg aria-hidden="true" viewBox="0 0 24 24" style="position: absolute; left: 9%; top: 50%; margin-top: 72px; width: 26px; height: 26px; fill: #E3C26B"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 9.2l7.1-.6z"></path></svg>
+<svg aria-hidden="true" viewBox="0 0 24 24" style="position: absolute; right: 9%; top: 50%; margin-top: 72px; width: 26px; height: 26px; fill: #E3C26B"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 9.2l7.1-.6z"></path></svg>
+<sc-if value="{{ gArtPrinter }}" hint-placeholder-val="{{ true }}">
+<svg viewBox="0 0 340 280" role="img" aria-label="طابعة استخباراتية بإضاءة ذهبية" style="position: relative; width: 380px; max-width: 80%; height: auto; display: block">
+<defs>
+<radialGradient id="pg-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F3C75F" stop-opacity="0.95"></stop><stop offset="1" stop-color="#F3C75F" stop-opacity="0"></stop></radialGradient>
+<linearGradient id="pg-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6D6A8"></stop><stop offset="0.5" stop-color="#A98E52"></stop><stop offset="1" stop-color="#5B4A27"></stop></linearGradient>
+<linearGradient id="pg-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3E7BF"></stop><stop offset="1" stop-color="#8E743F"></stop></linearGradient>
+</defs>
+<ellipse cx="170" cy="250" rx="156" ry="28" fill="url(#pg-glow)"></ellipse>
+<ellipse cx="170" cy="249" rx="118" ry="15" fill="none" stroke="#F3C75F" stroke-opacity="0.75"></ellipse>
+<ellipse cx="170" cy="249" rx="142" ry="21" fill="none" stroke="#F3C75F" stroke-opacity="0.35"></ellipse>
+<g transform="rotate(-6 170 90)">
+<rect x="112" y="12" width="112" height="120" rx="3" fill="#F6F3EC"></rect>
+<rect x="124" y="24" width="26" height="5" fill="#8A9099"></rect>
+<rect x="124" y="38" width="88" height="3" fill="#B9BDC2"></rect><rect x="124" y="46" width="76" height="3" fill="#B9BDC2"></rect><rect x="124" y="54" width="88" height="3" fill="#B9BDC2"></rect><rect x="124" y="62" width="64" height="3" fill="#B9BDC2"></rect>
+<g transform="rotate(-10 196 80)"><rect x="170" y="68" width="42" height="20" rx="3" fill="none" stroke="#D63A3A" stroke-width="1.6"></rect><text x="191" y="83" text-anchor="middle" font-size="12" font-weight="700" fill="#D63A3A" font-family="Tajawal, sans-serif">رسمي</text></g>
+</g>
+<path d="M52 118 L288 118 Q304 118 304 134 L304 214 Q304 230 288 230 L52 230 Q36 230 36 214 L36 134 Q36 118 52 118Z" fill="url(#pg-body)"></path>
+<path d="M72 94 L268 94 L296 120 L44 120Z" fill="url(#pg-top)"></path>
+<rect x="84" y="104" width="172" height="9" rx="4.5" fill="#2A2112"></rect>
+<rect x="64" y="160" width="212" height="3" fill="#2A2112" opacity="0.45"></rect>
+<rect x="238" y="176" width="38" height="18" rx="3" fill="#1B160C"></rect><rect x="243" y="181" width="20" height="3" fill="#E3C26B" opacity="0.8"></rect>
+<circle cx="84" cy="186" r="5" fill="#2ECC71"></circle>
+<rect x="60" y="228" width="30" height="9" rx="3" fill="#2A2112"></rect><rect x="250" y="228" width="30" height="9" rx="3" fill="#2A2112"></rect>
+</svg>
+</sc-if>
+<sc-if value="{{ gArtCase }}" hint-placeholder-val="{{ false }}">
+<img src="./assets/842537a0d5c45d76e39b7fffb60588bf.webp" alt="حقيبة أسلحة الوكالة الفضية مفتوحة وفيها مسدس" style="position: relative; width: 430px; max-width: 88%; height: auto; display: block; -webkit-mask-image: radial-gradient(ellipse 54% 52% at 50% 50%, #000 64%, transparent 100%); mask-image: radial-gradient(ellipse 54% 52% at 50% 50%, #000 64%, transparent 100%)">
+</sc-if>
+<sc-if value="{{ gArtSsf }}" hint-placeholder-val="{{ false }}">
+<img src="./assets/4fa78489af6035e214c10b6b4dac313a.webp" alt="شعار وحدة العمليات الخاصة SSF" style="position: relative; width: 540px; max-width: 96%; height: auto; display: block; -webkit-mask-image: radial-gradient(ellipse 50% 52% at 50% 50%, #000 66%, transparent 100%); mask-image: radial-gradient(ellipse 50% 52% at 50% 50%, #000 66%, transparent 100%)">
+</sc-if>
+<sc-if value="{{ gArtBeacons }}" hint-placeholder-val="{{ false }}">
+<img src="./assets/0d920859ef07ba996039e27a28692718.webp" alt="منارات الوكالة ومرآب السيارات المدنية" style="position: relative; width: 540px; max-width: 96%; height: auto; display: block; -webkit-mask-image: radial-gradient(ellipse 50% 52% at 50% 50%, #000 66%, transparent 100%); mask-image: radial-gradient(ellipse 50% 52% at 50% 50%, #000 66%, transparent 100%)">
+</sc-if>
+<sc-if value="{{ gArtUnknown }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 320 260" aria-hidden="true" style="position: relative; width: 340px; max-width: 80%; height: auto; display: block">
+<defs><radialGradient id="uk-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#E3C26B" stop-opacity="0.55"></stop><stop offset="1" stop-color="#E3C26B" stop-opacity="0"></stop></radialGradient></defs>
+<ellipse cx="160" cy="130" rx="150" ry="110" fill="url(#uk-glow)"></ellipse>
+<circle cx="160" cy="120" r="74" fill="rgba(227,194,107,0.16)" stroke="#E3C26B" stroke-opacity="0.5"></circle>
+<circle cx="160" cy="120" r="96" fill="none" stroke="#E3C26B" stroke-opacity="0.25"></circle>
+<text x="160" y="150" text-anchor="middle" font-size="96" font-weight="700" fill="#E3C26B" fill-opacity="0.8" font-family="Tajawal, sans-serif">؟</text>
+</svg>
+</sc-if>
+<sc-if value="{{ gArtDrone }}" hint-placeholder-val="{{ false }}">
+<img src="./assets/8857a3be435b0b0c0dc6c2569b87d93b.webp" alt="الطائرة المسيّرة التكتيكية" style="position: relative; width: 520px; max-width: 94%; height: auto; display: block; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 66%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 66%, transparent 100%)">
+</sc-if>
+</div>
+</div>
+<sc-if value="{{ gLocked }}" hint-placeholder-val="{{ false }}">
+<div aria-label="مقفل" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; -webkit-backdrop-filter: blur(11px) brightness(0.55); backdrop-filter: blur(11px) brightness(0.55); background: rgba(10,12,16,0.35); z-index: 1">
+<svg aria-hidden="true" viewBox="0 0 24 24" style="width: 56px; height: 56px; fill: none; stroke: #E3C26B; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 10px rgba(227,194,107,0.45))"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="rgba(227,194,107,0.12)"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path><circle cx="12" cy="16" r="1.2" fill="#E3C26B"></circle></svg>
+<span style="font-size: 15px; color: #E3C26B; letter-spacing: 0.5px">مقفل</span>
+</div>
+</sc-if>
+
+<div style="position: absolute; z-index: 2; left: 22px; bottom: 20px; display: flex; align-items: center; gap: 10px; font-size: 15px; color: #B9BDC2">
+<span aria-hidden="true" style="width: 4px; height: 26px; background: #E3C26B; border-radius: 2px"></span>
+<span>المستوى</span><b style="color: #E3C26B; font-size: 18px">{{ gLevelPad }}</b><span>من</span><b style="color: #F2E9D0; font-size: 18px">{{ gTotal }}</b>
+</div>
+<div style="position: absolute; z-index: 2; right: 22px; bottom: 20px; display: flex; gap: 8px">
+<button type="button" onClick="{{ gPrev }}" disabled="{{ gPrevDisabled }}" data-sfx="nav" aria-label="المستوى السابق" style="{{ gStepStyle }}">→</button>
+<button type="button" onClick="{{ gNext }}" disabled="{{ gNextDisabled }}" data-sfx="nav" aria-label="المستوى التالي" style="{{ gStepStyle }}">←</button>
+</div>
+</div>
+
+</div>
+</section>
+</sc-if>
+
+<footer style="border-top: 1px solid #232A33; padding-top: 18px; font-size: 13px; line-height: 1.6; color: #7A818B">البيانات المعروضة أمثلة تجريبية للمراجعة. الإضافات والحذف تعمل داخل هذه الجلسة فقط.</footer>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isModal }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ overlayClose }}" style="position: fixed; inset: 0; z-index: 50; box-sizing: border-box; background: rgba(4,5,7,0.86); display: flex; align-items: flex-start; justify-content: center; padding: 24px 16px; overflow-y: auto">
+<div role="dialog" aria-modal="true" aria-label="ملف العميل" style="width: 100%; max-width: 680px; box-sizing: border-box; margin: auto; position: relative; overflow: hidden; background: #14181F; border: 1px solid #2C343F; border-top: 3px solid #C2A25B; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 22px">
+<div aria-hidden="true" style="position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%) rotate(-14deg); font-family: 'Oswald', sans-serif; font-size: 56px; letter-spacing: 6px; color: rgba(229,87,75,0.08); border: 5px solid rgba(229,87,75,0.08); padding: 0 18px; pointer-events: none; white-space: nowrap">CLASSIFIED</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 3px; color: #C2A25B; direction: ltr">CLASSIFIED PERSONNEL FILE</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 2px; padding: 4px 8px; border: 2px solid #E5574B; color: #E5574B; border-radius: 4px; direction: ltr">TOP SECRET</span>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #8E949C; direction: ltr">FILE No. {{ mCode }} // IAA-LS</span>
+<div aria-hidden="true" style="height: 22px; width: 140px; background: repeating-linear-gradient(90deg, rgba(194,162,91,0.55) 0 2px, transparent 2px 5px, rgba(194,162,91,0.55) 5px 6px, transparent 6px 10px)"></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div style="width: 132px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 8px">
+<div style="position: relative; width: 132px; height: 160px; box-sizing: border-box; background: #0F1217; border: 1px dashed #34404D; border-radius: 8px; display: flex; align-items: center; justify-content: center">
+<div style="position: relative; width: 80px; height: 80px; border-radius: 50%; overflow: hidden; border: 1px solid #3A4350">
+<img src="./assets/221c304244d6be00b9c7f74159a74cbb.webp" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) brightness(0.7)">
+</div>
+</div>
+<span style="font-size: 12px; color: #7A818B">لا توجد صورة</span>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 26px; font-weight: 500; color: #C2A25B; direction: ltr; text-align: right">{{ mCode }}</span>
+<h2 style="margin: 0; font-size: 24px; font-weight: 700; color: #E8E6E1; direction: ltr; text-align: right">{{ mName }}</h2>
+<span style="font-size: 16px; color: #B9BDC2; direction: ltr; text-align: right">{{ mRank }}</span>
+<sc-if value="{{ mHasRole }}" hint-placeholder-val="{{ false }}">
+<span style="align-self: flex-start; font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 1px solid #C2A25B; color: #C2A25B">★ {{ mRole }}</span>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding-top: 4px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="{{ mDotStyle }}"></span><span style="font-size: 14px">{{ mStatus }}</span></div>
+<span style="font-size: 13px; color: #8E949C; direction: ltr">{{ mWing }}</span>
+</div>
+</div>
+</div>
+
+<sc-if value="{{ isViewing }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 1px solid #232A33">
+<h3 style="margin: 0; font-size: 17px; font-weight: 700">السجل الشخصي والتعريف <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 1px; font-weight: 400; color: #C2A25B; direction: ltr; unicode-bidi: isolate">(Agent Profile)</span></h3>
+<p style="margin: 0; font-size: 16px; line-height: 2; color: #D6D3CC">{{ mBio }}</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ isEditing }}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{ saveEdit }}" style="display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px solid #232A33">
+<h3 style="margin: 0; font-size: 17px; font-weight: 700">تعديل الملف <span style="font-size: 12px; color: #C2A25B; font-weight: 400">(القيادة فقط)</span></h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="ed-rank" style="font-size: 13px; color: #8E949C">الرتبة</label><input id="ed-rank" name="rank" type="text" class="fld" defaultValue="{{ selRank }}" style="direction: ltr; text-align: left"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="ed-role" style="font-size: 13px; color: #8E949C">المنصب الإضافي</label><input id="ed-role" name="role" type="text" class="fld" defaultValue="{{ selRole }}"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="ed-bio" style="font-size: 13px; color: #8E949C">السجل الشخصي والتعريف</label><textarea id="ed-bio" name="bio" rows="7" class="fld" defaultValue="{{ selBio }}" style="padding: 12px 14px; line-height: 1.6; resize: vertical"></textarea></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="submit" class="btn-gold" data-sfx="ok">حفظ التعديلات</button>
+<button type="button" onClick="{{ cancelEdit }}" style="min-height: 44px; padding: 0 22px; border-radius: 8px; border: 1px solid #3A4350; background: transparent; color: #E8E6E1; font-size: 15px; cursor: pointer">إلغاء</button>
+</div>
+</form>
+</sc-if>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 18px; border-top: 1px solid #232A33">
+<button type="button" onClick="{{ closeModal }}" data-sfx="close" class="btn-ghost" style="min-height: 44px; padding: 0 22px; font-size: 14px">CLOSE FILE</button>
+<sc-if value="{{ canEdit }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ startEdit }}" style="min-height: 44px; padding: 0 22px; border-radius: 8px; border: 1px solid #C2A25B; background: transparent; color: #C2A25B; font-family: 'IBM Plex Mono', 'Tajawal', monospace; font-size: 14px; letter-spacing: 1px; cursor: pointer">[ تعديل الملف / EDIT BIO ]</button>
+</sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ overlayCloseDetail }}" style="position: fixed; inset: 0; z-index: 50; box-sizing: border-box; background: rgba(4,5,7,0.86); display: flex; align-items: flex-start; justify-content: center; padding: 24px 16px; overflow-y: auto">
+<div role="dialog" aria-modal="true" aria-label="تفاصيل الملف" style="width: 100%; max-width: 620px; box-sizing: border-box; margin: auto; background: #14181F; border: 1px solid #2C343F; border-top: 3px solid #C2A25B; border-radius: 12px; padding: 26px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 3px; color: #C2A25B; direction: ltr; text-align: right">{{ detailEyebrow }}</span>
+<h2 style="margin: 0; font-size: 24px; font-weight: 700">{{ detailTitle }}</h2>
+</div>
+<sc-if value="{{ detailHasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ detailImg }}" alt="" style="width: 100%; max-height: 360px; object-fit: contain; background: #0F1217; border-radius: 8px; border: 1px solid #232A33"></sc-if>
+
+<sc-if value="{{ isEditItem }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ overlayCloseEdit }}" style="position: fixed; inset: 0; z-index: 60; box-sizing: border-box; background: rgba(4,5,7,0.9); display: flex; align-items: flex-start; justify-content: center; padding: 24px 16px; overflow-y: auto">
+<div role="dialog" aria-modal="true" aria-label="تعديل السجل" style="width: 100%; max-width: 620px; box-sizing: border-box; margin: auto; background: #14181F; border: 1px solid #2C343F; border-top: 3px solid #C2A25B; border-radius: 12px; padding: 26px">
+<form onSubmit="{{ saveItem }}" style="display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 22px; font-weight: 700">تعديل: {{ editTitle }}</h2>
+<sc-for list="{{ editFields }}" as="f" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 6px"><label style="font-size: 13px; color: #8E949C">{{ f.label }}</label><textarea name="{{ f.name }}" rows="2" class="fld" defaultValue="{{ f.value }}" style="padding: 10px 14px; line-height: 1.6; resize: vertical"></textarea></div>
+</sc-for>
+<sc-if value="{{ editImg }}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 12px"><img src="{{ editImg }}" alt="" style="width: 96px; height: 64px; object-fit: cover; border-radius: 6px; border: 1px solid #2C343F"><label style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #B9BDC2"><input type="checkbox" name="rmimg" value="1"> حذف الصورة الحالية</label></div></sc-if>
+<div style="display: flex; flex-direction: column; gap: 6px"><label style="font-size: 13px; color: #8E949C">صورة جديدة (اختياري)</label><input name="photo" type="file" accept="image/*" aria-label="صورة جديدة" class="fld" style="padding: 9px 10px"></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="submit" class="btn-gold" data-sfx="ok">حفظ التعديلات</button>
+<button type="button" onClick="{{ cancelEditItem }}" style="min-height: 44px; padding: 0 22px; border-radius: 8px; border: 1px solid #3A4350; background: transparent; color: #E8E6E1; font-size: 15px; cursor: pointer">إلغاء</button>
+</div>
+</form>
+</div>
+</div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<sc-for list="{{ detailRows }}" as="row" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 14px; border-top: 1px solid #232A33">
+<span style="font-size: 13px; color: #8E949C">{{ row.label }}</span>
+<span style="font-size: 16px; line-height: 1.8; color: #E8E6E1">{{ row.value }}</span>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<button type="button" onClick="{{ closeDetail }}" data-sfx="close" class="btn-ghost" style="min-height: 44px; padding: 0 22px; font-size: 14px">CLOSE FILE</button>
+<sc-if value="{{ canManageDetail }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ startEditItem }}" style="min-height: 44px; padding: 0 22px; border-radius: 8px; background: transparent; font-size: 14px; cursor: pointer; border: 1px solid #C2A25B; color: #C2A25B">تعديل</button>
+<sc-if value="{{ delIdle }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ askDel }}" style="min-height: 44px; padding: 0 22px; border-radius: 8px; background: transparent; font-size: 14px; cursor: pointer; border: 1px solid #5A2A2E; color: #E5574B">حذف</button></sc-if>
+<sc-if value="{{ detailArm }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ doDel }}" data-sfx="ok" style="min-height: 44px; padding: 0 22px; border-radius: 8px; background: transparent; font-size: 14px; cursor: pointer; border: 1px solid #E5574B; background: #E5574B; color: #0B0D10; font-weight: 700">تأكيد الحذف</button><button type="button" onClick="{{ cancelDel }}" style="min-height: 44px; padding: 0 22px; border-radius: 8px; background: transparent; font-size: 14px; cursor: pointer; border: 1px solid #3A4350; color: #E8E6E1">تراجع</button></sc-if>
+</sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const BIOS = {
+      'F-0': `العقل المدبر والقائد الأعلى لوكالة الشؤون الدولية (IAA) في لوس سانتوس. يُعرف بدهائه الاستراتيجي وقدرته الفائقة على إدارة أعقد الملفات الأمنية في أصعب الظروف. تحت قيادته، تحولت الوكالة إلى العين الساهرة التي ترصد كل تحرك في المدينة بصمت ودقة. يمتلك رؤية استباقية تجعله دائماً متقدماً بخطوة على التنظيمات الإجرامية، ويُعد المرجع الأول والأخير في القرارات المصيرية والعمليات عالية السرية.`,
+      'A-0': `نائب مدير الوكالة والركيزة الأساسية التي يستند إليها التوازن الإداري والميداني للقطاع. يتميز بحنكة قيادية استثنائية وصرامة في تنفيذ الخطط الاستخباراتية. يتولى الإشراف المباشر على تناغم كافة الأجنحة الميدانية، ويُعرف بقدرته على تحويل المعطيات المعقدة إلى ضربات استباقية ناجحة، مما يجعله مصدر ثقة مطلقة للقيادة والعملاء على حد سواء.`,
+      'A-1': `أحد أبرز العقول التحليلية في جهاز الاستخبارات. يمتلك خبرة ميدانية واسعة تمكنه من قراءة ما بين السطور وربط الخيوط الخفية بين الجرائم المنظمة. يتميز بهدوئه تحت الضغط ودقته المتناهية في توجيه فرق الرصد، مما جعله عنصراً لا غنى عنه في تفكيك أخطر الشبكات الإجرامية في الولاية.`,
+      'A-2': `مشرف استخباراتي من الطراز الرفيع، يجمع بين التخطيط التكتيكي المحكم والقدرة على إدارة العمليات السرية طويلة الأمد. يُعرف بذكائه الحاد في نصب الكمائن المعلوماتية واستدراج الأهداف، ويحظى باحترام كبير داخل القطاع بفضل احترافيته العالية وحرصه الدائم على نجاح كل عملية يشرف عليها.`,
+      'A-3': `خبير في الاستخبارات الاستباقية وإدارة المصادر البشرية السرية. يمتلك شبكة واسعة من المعلومات الدقيقة التي تغذي غرفة العمليات على مدار الساعة. يتميز بسرعة البديهة والقدرة على اتخاذ القرارات الحاسمة في اللحظات الحرجة، ليكون دائماً في قلب الحدث دون أن يُكشف أثره.`,
+      'A-4': `الحارس الأمين لنزاهة الوكالة ورئيس قسم الشؤون الداخلية (Internal Affairs). يجمع بين الحزم القيادي والعدل المطلق، حيث يتولى حماية سرية الوكالة من أي اختراق داخلي أو تجاوز للبروتوكولات. يُعد نموذجاً للانضباط العسكري والاستخباراتي، وبفضله تحافظ الوكالة على هيبتها وتماسكها الداخلي.`,
+      'A-5': `ضابط ميداني متمرس يقود أصعب المهام الميدانية بكفاءة واقتدار. يتميز بشجاعته في مواجهة الأهداف عالية الخطورة وقدرته العالية على إدارة الفرق في الميدان تحت مختلف الظروف. يمتلك سجلاً حافلاً بالعمليات الناجحة التي أثبتت كفاءته القيادية ومهارته التكتيكية.`,
+      'A-6': `ضابط ميداني يمتلك حساً أمنياً عالياً وخبرة كبيرة في تأمين مسارح العمليات والمداهمات السرية. يُعرف بدقته في التنظيم وسرعة استجابته للمتغيرات الميدانية المفاجئة، مما يجعله قائداً ميدانياً يعتمد عليه في أصعب المواقف وأكثرها حساسية.`,
+      'A-7': `أحد أعمدة التدريب والتأهيل في وكالة الـ IAA وقائد في الأكاديمية. يكرس خبرته لصناعة جيل جديد من العملاء الأكفاء، حيث يشرف على صقل مهاراتهم التكتيكية والاستخباراتية بأعلى المعايير. يُعرف بصبره وحكمته في اكتشاف المواهب وتوجيهها لتكون جاهزة لأصعب المهام.`,
+      'A-8': `قائد وحدة تقارير القضايا والعقل التوثيقي للوكالة. يتميز بدقة متناهية تشبه دقة القناص في تدقيق الأدلة وبناء ملفات القضايا ضد أعتى المجرمين. بفضل براعته في الأرشفة والتحقيق، لا تفلت أي ثغرة قانونية أو جنائية من تحت يده، مما يضمن إدانة الأهداف بالأدلة القاطعة.`,
+      'A-9': `ضابط ميداني متميز وأحد قادة أكاديمية الوكالة. يجمع بين الخبرة العملية في الشارع والقدرة على نقل المعرفة باحترافية عالية. يُعرف بصرامته في التدريب وحرصه على أن يكون كل خريج من الأكاديمية نموذجاً للعميل المحترف القادر على العمل في الظل.`,
+      'A-10': `عميل خاص من نخبة الميدان، يمتلك مهارة استثنائية في التخفي والاندماج داخل أخطر الأوساط الإجرامية دون إثارة أي شبهة. يتميز بجرأته المحسوبة وقدرته على انتزاع المعلومات الثمينة من قلب الخطر، ليقدمها للقيادة على طبق من ذهب.`,
+      'A-11': `عميل خاص يمتلك احترافية عالية في تتبع الأهداف ذات الأولوية ومراقبة خطوط التهريب المعقدة. يُعرف بصبره الطويل ودقته في الرصد، حيث لا يترك تفصيلاً صغيراً إلا ويوثقه، مما جعله ركيزة أساسية في كشف المخططات السرية.`,
+      'A-12': `عميل خاص يتميز بسرعة الحركة ودقة التنفيذ في المهام النوعية. يمتلك قدرة عالية على التكيف مع أصعب السيناريوهات الميدانية، ويُعرف بولائه المطلق وتفانيه في إنجاز المهام الحساسة بأعلى درجات السرية والاحترافية.`,
+      'A-13': `عميل ميداني أول يقود الوحدات الميدانية بذكاء وحنكة. يتميز بخبرته الواسعة في شوارع لوس سانتوس وقدرته على قراءة تحركات المشتبه بهم بدقة، مما يجعله قدوة للعملاء الميدانيين وحلقة وصل قوية بين الميدان والضباط.`,
+      'A-14': `عميل ميداني أول يجمع بين اليقظة الدائمة والمهارة العالية في التحري وجمع المعلومات. يُعرف بقدرته على التحقق من أدق البلاغات وتوجيه الفرق الميدانية نحو الأهداف الصحيحة بسرعة وكفاءة مشهود لها.`,
+      'A-15': `عميل ميداني مجتهد يتميز بانضباطه العالي وحرصه الدائم على تنفيذ التعليمات بدقة متناهية. يشارك بفعالية كبيرة في عمليات الرصد والمراقبة، ويُظهر تطوراً مستمراً يجعله من العناصر الواعدة في القطاع.`,
+      'A-16': `عميل ميداني يمتلك عيناً ثاقبة في رصد التحركات المشبوهة وتوثيق الأدلة الميدانية. يتميز بالهدوء والتركيز العالي أثناء المهام السرية، ويساهم بشكل فعال في دعم استقرار العمل الاستخباراتي اليومي.`,
+      'A-17': `عميل ميداني نشط يتميز بروح الفريق العالية والاستعداد الدائم لتنفيذ أصعب المهام في أي وقت. يمتلك مهارة جيدة في الاستطلاع السري وتأمين المعلومات الميدانية، ويُعد إضافة قوية للوحدات العاملة في الميدان.`,
+      'A-18': `عميل ميداني يجمع بين الحماس والاحترافية في العمل الاستخباراتي. يتميز بدقته في المتابعة الميدانية الليلية وحرصه على جمع أدق التفاصيل حول الأهداف، مما يعكس التزامه الكبير برسالة الوكالة.`,
+      'A-19': `عميل ميداني متفانٍ في عمله، يتميز باليقظة وسرعة الاستجابة في المهام الميدانية. يساهم بفاعلية في عمليات التتبع وجمع البيانات، ويُعرف بقدرته على العمل بصمت وإتقان ضمن منظومة الوكالة.`
+    };
+    const PERKS = [
+      'طباعة كشف حديث (آخر 30 يوماً)',
+      'توسيع الكشف ليشمل آخر 60 يوماً',
+      'إضافة اسم الجهة المقابلة لكل عملية',
+      'توسيع المدة (حتى 6 أشهر)',
+      'تصفية العمليات حسب التاريخ والمبلغ',
+      'تمييز العمليات المشبوهة داخل الكشف',
+      'كشف مفصل (إيداع، سحب، تحويل، دفع)',
+      'طباعة كشوف عدة حسابات للمشتبه به',
+      'ختم رسمي مضاد للتزوير على الكشف',
+      'سرعة طباعة أعلى ودقة أعلى لبيانات أكبر',
+      'ربط الحسابات المرتبطة تلقائياً',
+      'تتبع التحويلات إلى الخارج',
+      'الوصول الكامل لسجل الحساب (عدة سنوات) مع تحليلات',
+      'مزامنة الحسابات المصرفية للأهداف عالية الخطورة'
+    ];
+    const NAME = 'الوصول إلى السجلات البنكية';
+    const DESC = 'طباعة كشف حساب لأحدث العمليات البنكية للمواطن، ويُصدر بناءً على أمر قضائي.';
+    const FUNC = 'تتيح هذه الطابعة الاستخباراتية لعملاء الوكالة استخراج وطباعة سجل التحويلات والعمليات البنكية الأخيرة لأي مواطن أو مشتبه به، بشرط وجود إذن أو أمر رسمي من المحكمة.';
+    const GEAR = PERKS.map((perk, i) => ({
+      n: i + 1, name: NAME, desc: DESC, func: FUNC, perk: perk,
+      cost: 1000000 + i * 750000, hours: 10 + i * 2, active: i === 0,
+      descActive: '', art: 'printer', sideL: 'معدات حكومية • IAA', sideR: 'معدات حكومية • IAA'
+    }));
+    GEAR[1] = Object.assign({}, GEAR[1], {
+      name: 'أسلحة الوكالة الجانبية',
+      desc: 'ستحصل على سلاحين جديدين من مستودع الوكالة.',
+      descActive: 'تم تفعيل الترقية. ستحصل على سلاحين جديدين من مستودع الوكالة.',
+      func: '', perk: '', cost: 1200000, hours: 8, art: 'case', active: true,
+      sideL: 'وكالة الشؤون الدولية', sideR: 'الاستخبارات تبني القوة'
+    });
+    GEAR[2] = Object.assign({}, GEAR[2], {
+      name: 'الطائرة المُسيّرة التكتيكية',
+      desc: 'طائرة مُسيّرة للاستطلاع مزوَّدة برؤية ليلية، تنقل بثاً مباشراً للأفراد، وتلتقط صوراً جوية وتُرسلها إلى لوحة الوكالة.',
+      descActive: 'طائرة مُسيّرة للاستطلاع مزوَّدة برؤية ليلية، تنقل بثاً مباشراً للأفراد، وتلتقط صوراً جوية وتُرسلها إلى لوحة الوكالة.',
+      func: '', perk: '', cost: 1100000, hours: 6, art: 'drone', active: true,
+      sideL: 'وكالة الاستخبارات الوطنية', sideR: 'الاستخبارات تبني القوة'
+    });
+    GEAR[3] = Object.assign({}, GEAR[3], {
+      name: 'وحدة العمليات الخاصة (SSF)',
+      desc: 'سيتم فتح وحدة العمليات الخاصة رسمياً والحصول على إمكانية الوصول إلى ترقيات جديدة للوكالة.',
+      descActive: 'تم فتح وحدة العمليات الخاصة رسمياً. أصبحت ترقيات جديدة للوكالة متاحة.',
+      func: '', perk: '', cost: 1500000, hours: 10, art: 'ssf', real: true,
+      sideL: '', sideR: ''
+    });
+    GEAR[4] = Object.assign({}, GEAR[4], {
+      name: 'منارات الوكالة ومرآب السيارات المدنية',
+      desc: 'منارات مغناطيسية باللونين الأزرق والأحمر مزودة بصفارة إنذار. يستطيع أي عميل وضع إحدى المنارات على سقف أي سيارة من النافذة، حتى أثناء القيادة. بالإضافة إلى مرآب خاص بالوكالة، يتيح للعملاء ركن السيارات المدنية التي اشتروها من معارض السيارات.',
+      descActive: 'تم فتح الترقية. أصبحت المنارات المغناطيسية ومرآب السيارات المدنية متاحين لعملاء الوكالة.',
+      func: '', perk: '', cost: 1750000, hours: 10, art: 'beacons', real: true,
+      sideL: '', sideR: ''
+    });
+    this._ac = null;
+    this._nb = null;
+    this._lastHover = null;
+    const muted = false;
+    this._left = false;
+    this.state = {
+      voiceDone: false,
+      reveal: false,
+      gearLevel: 1,
+      gearEditing: false,
+      funds: 0,
+      gear: GEAR,
+      muted: muted,
+      selectedId: null,
+      editing: false,
+      detail: null,
+      edit: null,
+      archive: [],
+      authing: false,
+      view: 'splash',
+      section: 'agents',
+      role: 'agent',
+      userId: '',
+      loginError: false,
+      cityIdx: 0,
+      wantedIdx: 0,
+      wanted: [
+        {
+          id: 1, rank: 1, name: 'أنتوني ديلاني', nameEn: 'ANTHONY DELANEY', caseNo: '45348754',
+          img: './assets/73c8951733f4db96dabb9b6c40273dae.webp',
+          tagLine: 'RANK #1 – MOST WANTED · MASTER OF THE BRIDGE ATTACK',
+          f1l: 'التصنيف', f1v: 'المطلوب رقم 1', f2l: 'درجة الخطورة', f2v: 'خطير للغاية',
+          f3l: 'الأولوية الأمنية', f3v: 'قصوى', f4l: 'الحالة', f4v: 'هارب من العدالة',
+          a1t: '', a1: '', factsTitle: 'أولاً: البيانات الشخصية',
+          b1t: 'ثانياً: الوصف الجسدي',
+          b1: 'رجل ذو بشرة متوسطة إلى داكنة، يمتلك شعراً داكناً ممزوجاً بالشيب ومصففاً إلى الخلف، وشارباً واضحاً، وملامح وجه حادة مع آثار وعلامات ظاهرة على وجهه. شوهد مرتدياً ملابس مختلفة، من بينها زي السجن البرتقالي.',
+          b2t: 'ثالثاً: التهم الرئيسية',
+          b2: 'تتهمه وكالة الشؤون الدولية بالمسؤولية المباشرة عن الهجوم الذي استهدف الجسور، والذي صاحبه إطفاء أنوار المدن وإغراق مناطق واسعة في الظلام.\nوتشير التحقيقات إلى أنه العقل المدبر والمنظم الرئيسي للعملية، والمسؤول عن التخطيط للأحداث التي تسببت في حالة واسعة من الفوضى والاضطراب.',
+          b3t: 'رابعاً: العلاقات الإجرامية',
+          b3: 'يرتبط أنتوني ديلاني بشبكات إجرامية شديدة الخطورة، كما أنه شقيق سانتوس ديلاني، أحد المطلوبين الهاربين لدى الوكالة.\nوتُعد علاقاته الإجرامية ونفوذه من أبرز أسباب تصنيفه ضمن أخطر المطلوبين.',
+          b4t: '', b4: '',
+          warn: 'تعلن وكالة الشؤون الدولية أن أنتوني ديلاني يمثل الأولوية الأمنية القصوى حالياً.\nتطلب الوكالة من المواطنين والجهات الأمنية توخي الحذر، والإبلاغ فوراً عن أي معلومات تتعلق بمكان وجوده أو تحركاته.',
+          warnStrong: 'يُمنع الاقتراب منه أو محاولة مواجهته.',
+          statusLine: 'هارب – لم يتم القبض عليه حتى الآن.'
+        },
+        {
+          id: 2, rank: 2, name: 'سانتوس ديلاني', nameEn: 'SANTOS DELANEY', caseNo: '45348754',
+          img: './assets/6825285647baedb72abcc66bc1610fa8.webp',
+          tagLine: 'INTERNATIONAL AFFAIRS AGENCY · IAA – WANTED PERSONS DIVISION',
+          f1l: 'الاسم', f1v: 'سانتوس ديلاني (Santos Delaney)', f2l: 'الحالة', f2v: 'هارب من العدالة',
+          f3l: 'درجة الخطورة', f3v: 'خطير للغاية', f4l: 'الحالة الأمنية', f4v: 'لم يتم القبض عليه حتى الآن',
+          a1t: '', a1: '', factsTitle: 'أولاً: البيانات الشخصية',
+          b1t: 'ثانياً: الوصف الجسدي',
+          b1: 'رجل ذو بشرة داكنة، أصلع الرأس تماماً، يرتدي نظارة شمسية داكنة، وله شارب خفيف وملامح وجه حادة. يتميز ببنية جسدية عريضة وكتفين بارزين. شوهد مرتدياً زياً برتقالياً خاصاً بالسجناء، وتحته قميص أبيض.',
+          b2t: 'ثالثاً: السجل الإجرامي والارتباطات',
+          b2: 'تشير المعلومات الاستخباراتية إلى أن سانتوس ديلاني يتعاون مع أخطر الشبكات الإجرامية وأكثرها نفوذاً، ويُصنف ضمن أخطر المجرمين المطلوبين لدى وكالة الشؤون الدولية.\nكما تشير المعلومات إلى أنه شقيق أحد أخطر المجرمين المعروفين، ويمتلك ارتباطات وثيقة بأوساط الجريمة المنظمة.',
+          b3t: 'رابعاً: تفاصيل الهروب والتهريب',
+          b3: 'خلال الهجوم الذي استهدف الجسور، والذي تزامن مع إطفاء أنوار المدن وحدوث حالة من الفوضى والاضطراب، تمكنت مجموعة من الأشخاص المجهولين من تهريب سانتوس ديلاني وإخراجه من موقع احتجازه.\nولا تزال هوية الأشخاص الذين نفذوا عملية التهريب مجهولة حتى الآن، كما لم تتوصل التحقيقات إلى تحديد الجهة التي تقف وراء العملية.\nومنذ ذلك الحين، اختفى سانتوس عن الأنظار، ولا يزال هارباً من السلطات.',
+          b4t: '', b4: '',
+          warn: 'تحذر وكالة الشؤون الدولية جميع المواطنين من الاقتراب من المطلوب أو محاولة مواجهته.\nفي حال مشاهدته أو التعرف عليه، يرجى التواصل فوراً مع مكتب وكالة الشؤون الدولية (IAA)، وتقديم أي معلومات قد تساعد في تحديد موقعه.',
+          warnStrong: '',
+          statusLine: 'هارب – لم يتم القبض عليه حتى الآن.'
+        }
+        ,{
+          id: 3, rank: 3, name: 'فان دام', nameEn: 'VAN DAM', caseNo: '78492136',
+          img: './assets/a2fa1f6be5d89fe6646add06553105bd.webp',
+          tagLine: 'INTERNATIONAL AFFAIRS AGENCY · IAA – WANTED PERSONS DIVISION',
+          a1t: 'أولاً: الوصف الجسدي',
+          a1: 'رجل ذو بشرة فاتحة مائلة إلى السمرة، يمتلك شعراً داكناً قصيراً ومصففاً إلى الخلف بعناية، وشارباً داكناً واضحاً. يتميز بنظرات حادة وملامح وجه صارمة، مع وشوم واضحة تمتد من الرقبة إلى أعلى الصدر. متوسط إلى عريض البنية، ويظهر غالباً مرتدياً قميصاً فاتح اللون وسترة سوداء.',
+          factsTitle: 'ثانياً: التصنيف الأمني',
+          f1l: 'الاسم', f1v: 'فان دام (Van Dam)', f2l: 'درجة الخطورة', f2v: 'خطير للغاية',
+          f3l: 'الحالة', f3v: 'متخفٍ – مجهول الموقع', f4l: 'التصنيف', f4v: 'مطلوب أمني رفيع المستوى',
+          b1t: 'ثالثاً: السجل العسكري والإجرامي',
+          b1: 'يُعتبر فان دام أحد أبرز الشخصيات المرتبطة بالحرب السابقة بين قطاع الشعب وقطاع الداخلية، وتشير المعلومات إلى أنه كان القائد الرئيسي والمحرك الأساسي لتلك الحرب.\nيمتلك سجلاً خطيراً من الارتباطات والصراعات، ويُعتقد أنه لا يزال يشكل تهديداً أمنياً رغم اختفائه عن الأنظار.',
+          b2t: 'رابعاً: الوضع الحالي',
+          b2: 'تشير المعلومات المتوفرة إلى أن فان دام يعيش حالياً في حالة تخفٍ، مع عدم معرفة مكان وجوده أو هويته التي يستخدمها في الوقت الحالي.\nوتواصل وكالة الشؤون الدولية متابعة ملفه باعتباره أحد الشخصيات الخطيرة المرتبطة بالصراعات السابقة.',
+          b3t: '', b3: '', b4t: '', b4: '',
+          warn: '', warnStrong: '',
+          statusLine: 'هارب – لم يتم القبض عليه إلى الآن.'
+        }
+      ],
+      agents: [
+        { id: 1, code: 'F-0', name: 'Abdulalsamad Alqurashi', rank: 'Director Of IAA', role: '', wing: 'القيادة العليا للوكالة', group: 'hc', online: true, vacant: false },
+        { id: 2, code: 'A-0', name: 'Abdullah Alshmmari', rank: 'Deputy Of IAA', role: '', wing: 'نائب مدير الوكالة', group: 'hc', online: true, vacant: false },
+        { id: 3, code: 'A-1', name: 'Snoop Marley', rank: 'Intelligence Supervisor', role: '', wing: 'All Field Wings', group: 'off', online: true, vacant: false },
+        { id: 4, code: 'A-2', name: 'Musab Alsultan', rank: 'Intelligence Supervisor', role: '', wing: 'All Field Wings', group: 'off', online: true, vacant: false },
+        { id: 5, code: 'A-3', name: 'Fahad Saad', rank: 'Intelligence Supervisor', role: '', wing: 'All Field Wings', group: 'off', online: true, vacant: false },
+        { id: 6, code: 'A-4', name: 'Saeed Akfah', rank: 'Field Lieutenant II', role: 'Head Of IA · رئيس الشؤون الداخلية', wing: 'All Field Wings', group: 'off', online: true, vacant: false },
+        { id: 7, code: 'A-5', name: 'Abdullah Abulaziz', rank: 'Field Lieutenant II', role: '', wing: 'All Field Wings', group: 'off', online: true, vacant: false },
+        { id: 8, code: 'A-6', name: 'Sattam Alotaibi', rank: 'Field Lieutenant II', role: '', wing: 'All Field Wings', group: 'off', online: true, vacant: false },
+        { id: 9, code: 'A-7', name: 'Meshal Salman', rank: 'Field Lieutenant I', role: 'Academy Commander · قائد الأكاديمية', wing: 'All Field Wings', group: 'off', online: true, vacant: false },
+        { id: 10, code: 'A-8', name: 'Akai Shuichi', rank: 'Field Lieutenant I', role: 'Case Report Commander · قائد تقارير القضايا', wing: 'All Field Wings', group: 'off', online: true, vacant: false },
+        { id: 11, code: 'A-9', name: 'Abdullah Khalid', rank: 'Field Lieutenant I', role: 'Academy Commander · قائد الأكاديمية', wing: 'All Field Wings', group: 'off', online: true, vacant: false },
+        { id: 12, code: 'A-10', name: 'Ali Abdullah', rank: 'Special Agent', role: '', wing: 'All Field Wings', group: 'ops', online: true, vacant: false },
+        { id: 13, code: 'A-11', name: 'Frank Peter', rank: 'Special Agent', role: '', wing: 'All Field Wings', group: 'ops', online: true, vacant: false },
+        { id: 14, code: 'A-12', name: 'Ziyad Alshammari', rank: 'Special Agent', role: '', wing: 'All Field Wings', group: 'ops', online: true, vacant: false },
+        { id: 15, code: 'A-13', name: 'Michael Conner', rank: 'Lead Field Agent', role: '', wing: 'All Field Wings', group: 'ops', online: true, vacant: false },
+        { id: 16, code: 'A-14', name: 'John Marley', rank: 'Lead Field Agent', role: '', wing: 'All Field Wings', group: 'ops', online: true, vacant: false },
+        { id: 17, code: 'A-15', name: 'Erick Wooting', rank: 'Field Agent', role: '', wing: 'All Field Wings', group: 'ops', online: true, vacant: false },
+        { id: 18, code: 'A-16', name: 'Cole Bumsted', rank: 'Field Agent', role: '', wing: 'All Field Wings', group: 'ops', online: true, vacant: false },
+        { id: 19, code: 'A-17', name: 'Abdulmohsen Alruqi', rank: 'Field Agent', role: '', wing: 'All Field Wings', group: 'ops', online: true, vacant: false },
+        { id: 20, code: 'A-18', name: 'Mohammed Alruqi', rank: 'Field Agent', role: '', wing: 'All Field Wings', group: 'ops', online: true, vacant: false },
+        { id: 21, code: 'A-19', name: 'Brad Marley', rank: 'Field Agent', role: '', wing: 'All Field Wings', group: 'ops', online: true, vacant: false },
+        { id: 22, code: 'A-20', name: '', rank: 'Senior Agent', role: '', wing: 'All Field Wings', group: 'ops', online: true, vacant: true },
+        { id: 23, code: '—', name: '', rank: 'High Colonel', role: '', wing: '', group: 'vac', online: true, vacant: true },
+        { id: 24, code: '—', name: '', rank: 'Intelligence Major', role: '', wing: '', group: 'vac', online: true, vacant: true },
+        { id: 25, code: '—', name: '', rank: 'Intelligence Commander', role: '', wing: '', group: 'vac', online: true, vacant: true },
+        { id: 26, code: '—', name: '', rank: 'Supervisor Of Agents', role: '', wing: '', group: 'vac', online: true, vacant: true }
+      ],
+      ops: [],
+      informants: [],
+      hotspots: [],
+      targets: [],
+      vehicles: []
+    };
+    this.state.agents = this.state.agents.map((a) => Object.assign({}, a, { bio: BIOS[a.code] || '' }));
+  }
+  audio() {
+    if (!this._ac) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try { this._ac = new AC(); } catch (e) { return null; }
+    }
+    if (this._ac.state === 'suspended') { try { this._ac.resume(); } catch (e) {} }
+    return this._ac;
+  }
+  tone(freq, dur, type, vol, delay, slideTo, lp) {
+    if (this.state.muted) return;
+    const ac = this.audio();
+    if (!ac) return;
+    const t = ac.currentTime + (delay || 0);
+    const o = ac.createOscillator();
+    const g = ac.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(freq, t);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.05, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g);
+    if (lp) {
+      const f = ac.createBiquadFilter();
+      f.type = 'lowpass';
+      f.frequency.value = lp;
+      g.connect(f);
+      f.connect(ac.destination);
+    } else {
+      g.connect(ac.destination);
+    }
+    o.start(t);
+    o.stop(t + dur + 0.03);
+  }
+  noise(dur, f1, f2, vol, delay, q) {
+    if (this.state.muted) return;
+    const ac = this.audio();
+    if (!ac) return;
+    if (!this._nb) {
+      const len = Math.floor(ac.sampleRate * 1.2);
+      const buf = ac.createBuffer(1, len, ac.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      this._nb = buf;
+    }
+    const t = ac.currentTime + (delay || 0);
+    const src = ac.createBufferSource();
+    src.buffer = this._nb;
+    const f = ac.createBiquadFilter();
+    f.type = 'bandpass';
+    f.Q.value = q || 1.2;
+    f.frequency.setValueAtTime(f1, t);
+    if (f2) f.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.05, t + Math.min(0.01, dur / 3));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(f);
+    f.connect(g);
+    g.connect(ac.destination);
+    src.start(t);
+    src.stop(t + dur + 0.03);
+  }
+  sfx(name) {
+    switch (name) {
+      case 'none': return;
+      case 'hover': this.noise(0.012, 5200, 0, 0.012, 0, 2); return;
+      case 'nav': this.noise(0.03, 2200, 0, 0.06, 0, 2); this.tone(130, 0.06, 'sine', 0.05); this.noise(0.03, 1500, 0, 0.05, 0.07, 2); this.tone(110, 0.06, 'sine', 0.04, 0.07); return;
+      case 'open': this.noise(0.26, 500, 2400, 0.04, 0, 0.8); this.noise(0.03, 2600, 0, 0.06, 0.25, 2); this.tone(120, 0.08, 'sine', 0.05, 0.25); return;
+      case 'close': this.noise(0.2, 2000, 350, 0.035, 0, 0.8); this.tone(95, 0.12, 'sine', 0.06, 0.16); return;
+      case 'ok': this.noise(0.025, 2400, 0, 0.055, 0, 2); this.tone(190, 0.1, 'sine', 0.05); this.tone(285, 0.14, 'sine', 0.03, 0.05); return;
+      case 'alert': this.tone(196, 0.16, 'sine', 0.07); this.tone(196, 0.16, 'sine', 0.07, 0.24); return;
+      case 'deny': this.tone(90, 0.4, 'sawtooth', 0.07, 0, 70, 380); this.noise(0.05, 900, 0, 0.04, 0, 1); return;
+      case 'boot': this.tone(55, 1.3, 'sine', 0.16, 0, 38); this.noise(1.0, 200, 1400, 0.03, 0, 0.7); this.noise(0.03, 2400, 0, 0.06, 0.95, 2); this.tone(880, 0.35, 'sine', 0.018, 1.0); return;
+      case 'verify': this.noise(0.03, 3200, 0, 0.05, 0.15, 3); this.noise(0.03, 3200, 0, 0.05, 0.6, 3); this.noise(0.03, 3200, 0, 0.05, 1.05, 3); return;
+      case 'granted': this.tone(85, 0.3, 'sine', 0.1, 0, 60); this.noise(0.03, 2200, 0, 0.07, 0, 2); this.noise(0.03, 1600, 0, 0.06, 0.13, 2); this.tone(330, 0.6, 'sine', 0.025, 0.2); return;
+      default: this.noise(0.025, 2500, 0, 0.055, 0, 2); this.tone(160, 0.06, 'sine', 0.045);
+    }
+  }
+  voiceData() {
+    return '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qqqqqqqqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//twxG2DwAABpAAAACAAADSAAAAEqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqg==';
+  }
+  dbInit() {
+    const keys = ['ops', 'archive', 'informants', 'hotspots', 'targets', 'vehicles'];
+    try {
+      if (!window.claude || !window.claude.use) return;
+      window.claude.use('db').then((db) => {
+        if (!db) return;
+        this._db = db;
+        keys.forEach((k) => {
+          db.collection('iaa_' + k).onSnapshot((snap) => {
+            const items = snap.docs.map((d) => Object.assign({}, d.data(), { id: Number(d.id) || d.id }));
+            items.sort((a, b) => (a.id > b.id ? 1 : -1));
+            this.setState({ [k]: items });
+          }, () => {});
+        });
+      }).catch(() => {});
+    } catch (e) {}
+  }
+  dbSave(key, item) {
+    try { if (this._db) this._db.doc('iaa_' + key + '/' + item.id).set(item).catch(() => {}); } catch (e) {}
+  }
+  dbDel(key, id) {
+    try { if (this._db) this._db.doc('iaa_' + key + '/' + id).delete().catch(() => {}); } catch (e) {}
+  }
+  componentDidMount() {
+    this.dbInit();
+    const ac = this.audio();
+    let buf = null;
+    let started = false;
+    this._go = false;
+    const start = () => {
+      if (started || !buf || !this._go || this._left || !ac || ac.state !== 'running') return;
+      started = true;
+      this.cleanupVoice(false);
+      const src = ac.createBufferSource();
+      src.buffer = buf;
+      src.connect(ac.destination);
+      this._voiceSrc = src;
+      src.onended = () => { this._voiceSrc = null; this.setState({ voiceDone: true }); };
+      src.start(0);
+    };
+    const wake = () => { if (ac) { try { ac.resume(); } catch (e) {} } };
+    const go = () => {
+      if (this._go) return;
+      this._go = true;
+      this.setState({ reveal: true });
+      start();
+      wake();
+      this._safety = setTimeout(() => { if (!started) this.setState({ voiceDone: true }); }, 9000);
+    };
+    if (ac) {
+      this._wake = wake;
+      this._wakeEvents = ['pointerdown', 'pointerup', 'mousedown', 'click', 'touchend'];
+      this._wakeEvents.forEach((ev) => document.addEventListener(ev, wake, true));
+      ac.addEventListener('statechange', start);
+      try {
+        const bin = atob(this.voiceData());
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const ok = (b2) => { buf = b2; start(); };
+        const fail = () => { this.setState({ voiceDone: true }); };
+        const p = ac.decodeAudioData(bytes.buffer, ok, fail);
+        if (p && p.catch) p.catch(fail);
+      } catch (e) {
+        this.setState({ voiceDone: true });
+      }
+    } else {
+      this.setState({ voiceDone: true });
+    }
+    // the logo and voice begin half a second after the seal image has loaded
+    const begin = () => { this._reveal = setTimeout(go, 500); };
+    try {
+      const im = new Image();
+      im.src = './assets/221c304244d6be00b9c7f74159a74cbb.webp';
+      (im.decode ? im.decode() : Promise.resolve()).then(begin, begin);
+    } catch (e) {
+      begin();
+    }
+    this._failsafe = setTimeout(go, 4000);
+  }
+  componentWillUnmount() {
+    this.cleanupVoice(true);
+  }
+  cleanupVoice(all) {
+    if (this._wake && this._wakeEvents) {
+      this._wakeEvents.forEach((ev) => document.removeEventListener(ev, this._wake, true));
+      this._wake = null;
+    }
+    if (this._safety) { clearTimeout(this._safety); this._safety = null; }
+    if (all) { if (this._reveal) clearTimeout(this._reveal); if (this._failsafe) clearTimeout(this._failsafe); }
+    if (all && this._voiceSrc) { try { this._voiceSrc.stop(); } catch (e) {} this._voiceSrc = null; }
+  }
+  renderVals() {
+    const s = this.state;
+    const get = (f, n) => String(f.get(n) || '').trim();
+    const readImg = (file) => new Promise((res) => {
+      if (!file || !file.size) return res('');
+      const r = new FileReader();
+      r.onerror = () => res('');
+      r.onload = () => {
+        const im = new Image();
+        im.onerror = () => res('');
+        im.onload = () => {
+          const k = Math.min(1, 640 / Math.max(im.width, im.height));
+          const c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k));
+          c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+          let q = 0.72, u = c.toDataURL('image/jpeg', q);
+          while (u.length > 200000 && q > 0.3) { q -= 0.1; u = c.toDataURL('image/jpeg', q); }
+          res(u);
+        };
+        im.src = r.result;
+      };
+      r.readAsDataURL(file);
+    });
+    const add = (key, build) => (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const fd = new FormData(form);
+      const item = build(fd);
+      if (item) {
+        item.id = Date.now();
+        readImg(fd.get('photo')).then((img) => {
+          item.img = img;
+          this.setState({ [key]: this.state[key].concat([item]) });
+          this.dbSave(key, item);
+          form.reset();
+        });
+      }
+    };
+    const SPEC = {
+      ops: ['TASK', 'name', [['name', 'اسم العملية'], ['goal', 'الهدف'], ['agents', 'العملاء المكلفون']]],
+      archive: ['CASES & OPERATIONS', 'title', [['title', 'عنوان القضية أو العملية'], ['summary', 'ملخص القضية أو العملية']]],
+      informants: ['INFORMANT', 'alias', [['alias', 'الاسم أو اللقب'], ['field', 'مجال العمل والفائدة'], ['handler', 'العميل المسؤول']]],
+      hotspots: ['SUSPICIOUS PLACE', 'place', [['place', 'المكان'], ['area', 'الموقع التقريبي'], ['reason', 'سبب المراقبة']]],
+      targets: ['HIGH VALUE TARGET', 'alias', [['alias', 'اللقب'], ['desc', 'الأوصاف'], ['danger', 'درجة الخطورة (عالية أو متوسطة)']]],
+      vehicles: ['MARKED VEHICLE', 'model', [['model', 'الطراز'], ['color', 'اللون'], ['mods', 'التعديلات'], ['driver', 'يقودها']]]
+    };
+    const mkI = (key, item) => () => this.setState({ detail: {
+      key: key, id: item.id, arm: false, img: item.img || '', eyebrow: SPEC[key][0], title: item[SPEC[key][1]],
+      rows: SPEC[key][2].map((f) => ({ label: f[1].replace(/ \(.*\)/, ''), value: item[f[0]] }))
+    } });
+    const dm = (key, list) => list.map((x) => Object.assign({}, x, { noImg: !x.img, show: mkI(key, x) }));
+    const cities = [
+      { label: 'مستقرة', color: '#6FCF8E' },
+      { label: 'متوترة', color: '#E3B04B' },
+      { label: 'حرجة', color: '#E5574B' }
+    ];
+    const city = cities[s.cityIdx];
+    const sel = s.agents.find((x) => x.id === s.selectedId);
+    const mk = (eyebrow, title, rows) => () => this.setState({ detail: { eyebrow: eyebrow, title: title, rows: rows.map((r) => ({ label: r[0], value: r[1] })) } });
+    const isCommand = s.role === 'command';
+    const navDefs = [
+      ['agents', 'العملاء والموظفون'],
+      ['ops', 'المهام'],
+      ['cases', 'القضايا والعمليات'],
+      ['informants', 'المخبرون والمتعاونون'],
+      ['hotspots', 'الأماكن المشبوهة'],
+      ['targets', 'الأهداف والمركبات'],
+      ['wanted', 'المطلوبون'],
+      ['gear', 'العتاد والتطويرات']
+    ];
+    return {
+      isSplash: s.view === 'splash',
+      isLogin: s.view === 'login',
+      isApp: s.view === 'app',
+      goLogin: () => {
+        this._left = true;
+        this.cleanupVoice(true);
+        this.setState({ view: 'login', loginError: false, authing: false });
+      },
+      fadeStyle: 'display:flex;flex-direction:column;align-items:center;gap:24px;transition:opacity 2.6s ease;opacity:' + (s.reveal ? 1 : 0),
+      btnDisabled: !s.voiceDone,
+      btnHidden: s.voiceDone ? 'false' : 'true',
+      btnStyle: 'opacity:' + (s.voiceDone ? 1 : 0) + ';pointer-events:' + (s.voiceDone ? 'auto' : 'none') + ';transition:opacity 2.6s ease, background .15s, color .15s',
+      loginError: s.loginError,
+      doLogin: (e) => {
+        e.preventDefault();
+        const f = new FormData(e.target);
+        const id = get(f, 'id').toUpperCase();
+        const code = get(f, 'code');
+        if (!id || !code) { this.sfx('deny'); this.setState({ loginError: true }); return; }
+        this.sfx('verify');
+        const role = id.indexOf('CMD') === 0 ? 'command' : 'agent';
+        this.setState({ authing: true, loginError: false });
+        setTimeout(() => { this.sfx('granted'); this.setState({ view: 'app', authing: false, userId: id, role: role, section: 'agents' }); }, 1500);
+      },
+      logout: () => this.setState({ view: 'splash', selectedId: null, detail: null, edit: null, editing: false }),
+      userId: s.userId,
+      roleLabel: isCommand ? 'قيادة' : 'عميل',
+      isCommand: isCommand,
+      isAgent: !isCommand,
+      cityLabel: city.label,
+      cityDotStyle: 'width:10px;height:10px;border-radius:50%;background:' + city.color,
+      cityBtnStyle: 'display:flex;align-items:center;gap:10px;background:#14181F;border:1px solid #C2A25B;border-radius:10px;padding:0 14px;min-height:44px;color:#E8E6E1;cursor:pointer',
+      cycleCity: () => this.setState({ cityIdx: (this.state.cityIdx + 1) % 3 }),
+      navItems: navDefs.map((n) => {
+        const on = s.section === n[0];
+        return {
+          label: n[1],
+          pick: () => this.setState({ section: n[0] }),
+          style: 'min-height:44px;padding:0 18px;border-radius:8px;font-size:15px;cursor:pointer;border:1px solid ' + (on ? '#C2A25B' : '#232A33') +
+            ';background:' + (on ? '#C2A25B' : '#14181F') + ';color:' + (on ? '#0B0D10' : '#E8E6E1') + ';font-weight:' + (on ? '700' : '500')
+        };
+      }),
+      secAgents: s.section === 'agents',
+      secOps: s.section === 'ops',
+      secCases: s.section === 'cases',
+      secInformants: s.section === 'informants',
+      secHotspots: s.section === 'hotspots',
+      secTargets: s.section === 'targets',
+      secGear: s.section === 'gear',
+      secWanted: s.section === 'wanted',
+      wantedList: [s.wanted[Math.min(s.wantedIdx || 0, s.wanted.length - 1)]].map((w) => Object.assign({}, w, { rankLabel: 'المطلوب رقم ' + w.rank })),
+      wCounter: ((s.wantedIdx || 0) + 1) + ' من ' + s.wanted.length,
+      wPrevDisabled: (s.wantedIdx || 0) <= 0,
+      wNextDisabled: (s.wantedIdx || 0) >= s.wanted.length - 1,
+      wPrevStyle: 'width:44px;height:44px;border-radius:10px;border:1px solid #3A4350;background:#0F1217;color:#E8E6E1;font-size:22px;cursor:' + ((s.wantedIdx || 0) <= 0 ? 'not-allowed;opacity:0.35' : 'pointer'),
+      wNextStyle: 'width:44px;height:44px;border-radius:10px;border:1px solid #3A4350;background:#0F1217;color:#E8E6E1;font-size:22px;cursor:' + ((s.wantedIdx || 0) >= s.wanted.length - 1 ? 'not-allowed;opacity:0.35' : 'pointer'),
+      wPrev: () => this.setState({ wantedIdx: Math.max(0, (this.state.wantedIdx || 0) - 1) }),
+      wNext: () => this.setState({ wantedIdx: Math.min(this.state.wanted.length - 1, (this.state.wantedIdx || 0) + 1) }),
+      stats: [
+        { label: 'عملاء نشطون', eyebrow: 'ACTIVE AGENTS', value: s.agents.filter((x) => !x.vacant && x.online).length, tone: '#6FCF8E' },
+        { label: 'مهام جارية', eyebrow: 'LIVE OPERATIONS', value: s.ops.length, tone: '#C2A25B' },
+        { label: 'مخبرون', eyebrow: 'INFORMANTS', value: s.informants.length, tone: '#C2A25B' },
+        { label: 'مناصب شاغرة', eyebrow: 'VACANT POSITIONS', value: s.agents.filter((x) => x.vacant).length, tone: '#E5574B' }
+      ].map((x) => ({ label: x.label, eyebrow: x.eyebrow, value: x.value, valStyle: "font-family:'Oswald',sans-serif;font-size:40px;line-height:1;color:" + x.tone })),
+      isAuthing: s.authing,
+      notAuthing: !s.authing,
+      rootClick: (e) => {
+        const b = e.target && e.target.closest ? e.target.closest('button') : null;
+        if (b) this.sfx(b.getAttribute('data-sfx') || 'click');
+      },
+      rootHover: (e) => {
+        const b = e.target && e.target.closest ? e.target.closest('button, article') : null;
+        if (!b) { this._lastHover = null; return; }
+        if (b !== this._lastHover) { this._lastHover = b; this.sfx('hover'); }
+      },
+      overlayClose: (e) => { if (e.target === e.currentTarget) { this.sfx('close'); this.setState({ selectedId: null, editing: false }); } },
+      overlayCloseDetail: (e) => { if (e.target === e.currentTarget) { this.sfx('close'); this.setState({ detail: null }); } },
+      ...(() => {
+        const gs = s.gear;
+        const gi = Math.min(Math.max(s.gearLevel, 1), gs.length) - 1;
+        const G = gs[gi];
+        const maxActive = gs.reduce((m, x) => (x.active ? Math.max(m, x.n) : m), 0);
+        const canUp = !G.active && G.n === maxActive + 1;
+        const fmtHours = (n) => (n <= 10 ? n + ' ساعات' : n + ' ساعة');
+        const goto = (n) => this.setState({ gearLevel: n, gearEditing: false });
+        const pad2 = (n) => String(n).padStart(2, '0');
+        const funds = s.funds || 0;
+        const need = Math.max(0, G.cost - funds);
+        const short = !G.active && canUp && need > 0;
+        const ready = canUp && !short;
+        const mask = !G.active && !canUp && !G.real && !(s.gearEditing && isCommand);
+        const lockShown = !G.active && !mask;
+        let label = G.n === 1 ? 'مُفعّل (Active)' : 'الترقية مُفعّلة';
+        let off = true;
+        if (!G.active) {
+          if (!canUp) label = 'يتطلب تفعيل المستوى ' + (G.n - 1);
+          else if (need > 0) label = '🔒 الأموال غير كافية';
+          else if (!isCommand) label = 'تطوير (بانتظار اعتماد القيادة)';
+          else { label = 'تطوير المستوى ' + G.n; off = false; }
+        }
+        const tier = G.n <= 6 ? 'قياسية' : (G.n <= 12 ? 'متقدمة' : 'نخبة');
+        const base = 'box-sizing:border-box;min-height:52px;border-radius:10px;font-size:17px;font-weight:700;font-family:inherit;';
+        return {
+          gTotal: gs.length,
+          gActiveCount: gs.filter((x) => x.active).length,
+          gLevel: G.n,
+          gTier: mask ? 'مجهول' : tier,
+          gName: mask ? 'عتاد مجهول' : G.name,
+          gDesc: mask ? 'معلومات مشفّرة. لا تُكشف تفاصيل هذا العتاد إلا بعد فتح المستوى.' : ((G.active && G.descActive) ? G.descActive : G.desc),
+          gDescActiveRaw: G.descActive || '',
+          gFunc: mask ? 'مجهول' : G.func,
+          gPerk: mask ? 'مجهول' : G.perk,
+          gCost: mask ? 'مجهول' : '$' + G.cost.toLocaleString('en-US'),
+          gHours: mask ? 'مجهول' : ((G.active && G.n >= 2) ? 'مكتملة' : fmtHours(G.hours)),
+          gCostRaw: String(G.cost),
+          gHoursRaw: String(G.hours),
+          gStatusText: G.active ? (G.n === 1 ? 'مُفعّل وجاهز للاستخدام' : 'مُفعّلة وجاهزة للاستخدام') : (ready ? 'جاهز للتطوير' : (short ? 'مغلقة' : 'مقفلة')),
+          gDotStyle: 'width:10px;height:10px;border-radius:50%;background:' + (G.active ? '#6FCF8E' : (ready ? '#E3B04B' : '#7A818B')),
+          gStatusStyle: 'font-size:15px;font-weight:700;color:' + (G.active ? '#6FCF8E' : ((ready || lockShown) ? '#E3B04B' : '#B9BDC2')),
+          gPillStyle: 'display:flex;align-items:center;gap:8px;' + (lockShown ? 'padding:7px 16px;border-radius:999px;background:rgba(227,176,75,0.14)' : (G.active && G.n >= 2) ? 'padding:7px 16px;border-radius:999px;background:rgba(46,204,113,0.14)' : ''),
+          gCheck: G.active && G.n >= 2,
+          gNoCheck: !(G.active && G.n >= 2) && !lockShown,
+          gLockIcon: lockShown,
+          gFundsRow: short,
+          gFundsNeed: '$' + need.toLocaleString('en-US'),
+          gShowDeposit: short && isCommand,
+          gDeposit: () => this.setState({ funds: (this.state.funds || 0) + 500000 }),
+          gHoursStyle: 'display:flex;align-items:center;gap:8px;font-size:26px;font-weight:700;color:' + ((G.active && G.n >= 2) ? '#6FCF8E' : '#E3C26B'),
+          gHasFunc: mask || !!G.func,
+          gArtPrinter: !mask && G.art === 'printer',
+          gArtSsf: !mask && G.art === 'ssf',
+          gArtBeacons: !mask && G.art === 'beacons',
+          gArtDrone: !mask && G.art === 'drone',
+          gArtUnknown: mask,
+          gLocked: mask,
+          gArtCase: !mask && G.art === 'case',
+          gSideL: mask ? '' : G.sideL,
+          gSideR: mask ? '' : G.sideR,
+          gLevelPad: pad2(G.n),
+          gShowBtn: G.active || canUp,
+          gLockNote: !G.active && !canUp,
+          gLockText: 'أكمل المستوى ' + pad2(G.n - 1) + ' أولاً.',
+          gArtStyle: 'position:absolute;left:0;right:0;top:40px;bottom:70px;display:flex;align-items:center;justify-content:center',
+          gBtnLabel: label,
+          gBtnDisabled: off,
+          gBtnStyle: base + (G.active
+            ? 'border:1px solid #6FCF8E;background:rgba(111,207,142,0.10);color:#6FCF8E;cursor:default'
+            : (off ? (short ? 'border:1px solid #8C7438;background:#A88B45;color:#1B160C;cursor:not-allowed' : 'border:1px solid #3A4350;background:#10141A;color:#7A818B;cursor:not-allowed') : 'border:1px solid #C2A25B;background:#C2A25B;color:#0B0D10;cursor:pointer')),
+          gStepStyle: 'width:44px;height:44px;border-radius:10px;border:1px solid #3A4350;background:#0F1217;color:#E8E6E1;font-size:22px;cursor:pointer',
+          gPrevDisabled: G.n <= 1,
+          gNextDisabled: G.n >= gs.length,
+          gPrev: () => goto(G.n - 1),
+          gNext: () => goto(G.n + 1),
+          gUpgrade: () => {
+            if (!canUp || !isCommand || need > 0) return;
+            this.setState({ funds: funds - G.cost, gear: this.state.gear.map((x) => (x.n === G.n ? Object.assign({}, x, { active: true }) : x)) });
+          },
+          gEditing: s.gearEditing && isCommand,
+          gStartEdit: () => this.setState({ gearEditing: true }),
+          gCancelEdit: () => this.setState({ gearEditing: false }),
+          gSaveEdit: (e) => {
+            e.preventDefault();
+            const f = new FormData(e.target);
+            const num = (k, old) => { const v = parseInt(String(f.get(k) || '').replace(/[^\d]/g, ''), 10); return isNaN(v) ? old : v; };
+            this.setState({
+              gear: this.state.gear.map((x) => (x.n === G.n ? Object.assign({}, x, {
+                name: get(f, 'name') || x.name, desc: get(f, 'desc') || x.desc, descActive: get(f, 'descActive'), func: get(f, 'func'),
+                perk: get(f, 'perk'), cost: num('cost', x.cost), hours: num('hours', x.hours)
+              }) : x)),
+              gearEditing: false
+            });
+          }
+        };
+      })(),
+      isDetail: !!s.detail && s.view === 'app',
+      closeDetail: () => this.setState({ detail: null }),
+      detailEyebrow: s.detail ? s.detail.eyebrow : '',
+      detailTitle: s.detail ? s.detail.title : '',
+      detailRows: s.detail ? s.detail.rows : [],
+      detailImg: s.detail ? s.detail.img || '' : '',
+      detailHasImg: !!(s.detail && s.detail.img),
+      canManageDetail: !!(s.detail && s.detail.key && true),
+      detailArm: !!(s.detail && s.detail.arm),
+      delIdle: !(s.detail && s.detail.arm),
+      askDel: () => this.setState({ detail: Object.assign({}, this.state.detail, { arm: true }) }),
+      cancelDel: () => this.setState({ detail: Object.assign({}, this.state.detail, { arm: false }) }),
+      doDel: () => {
+        const d = this.state.detail;
+        if (!d || !d.key) return;
+        this.dbDel(d.key, d.id);
+        this.setState({ [d.key]: this.state[d.key].filter((x) => x.id !== d.id), detail: null });
+      },
+      startEditItem: () => {
+        const d = this.state.detail;
+        if (!d || !d.key) return;
+        const it = this.state[d.key].find((x) => x.id === d.id);
+        if (!it) return;
+        this.setState({ edit: { key: d.key, id: d.id, title: d.title, img: it.img || '', fields: SPEC[d.key][2].map((f) => ({ name: f[0], label: f[1], value: it[f[0]] || '' })) } });
+      },
+      isEditItem: !!s.edit && s.view === 'app',
+      editTitle: s.edit ? s.edit.title : '',
+      editFields: s.edit ? s.edit.fields : [],
+      editImg: s.edit ? s.edit.img : '',
+      cancelEditItem: () => this.setState({ edit: null }),
+      overlayCloseEdit: (e) => { if (e.target === e.currentTarget) this.setState({ edit: null }); },
+      saveItem: (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const ed = this.state.edit;
+        if (!ed) return;
+        readImg(fd.get('photo')).then((img) => {
+          const patch = {};
+          ed.fields.forEach((f) => { patch[f.name] = get(fd, f.name); });
+          const first = ed.fields[0].name;
+          const cur = this.state[ed.key].find((x) => x.id === ed.id) || {};
+          if (!patch[first]) patch[first] = cur[first];
+          if (ed.key === 'targets') patch.danger = patch.danger === 'عالية' ? 'عالية' : 'متوسطة';
+          if (img) patch.img = img; else if (fd.get('rmimg')) patch.img = '';
+          this.dbSave(ed.key, Object.assign({}, cur, patch));
+          this.setState({ [ed.key]: this.state[ed.key].map((x) => x.id === ed.id ? Object.assign({}, x, patch) : x), edit: null, detail: null });
+        });
+      },
+      isModal: !!sel && s.view === 'app',
+      closeModal: () => this.setState({ selectedId: null, editing: false }),
+      stop: (e) => e.stopPropagation(),
+      mCode: sel ? sel.code : '',
+      mName: sel ? sel.name : '',
+      mRank: sel ? sel.rank : '',
+      mRole: sel ? sel.role : '',
+      mHasRole: !!(sel && sel.role),
+      mWing: sel ? sel.wing : '',
+      mStatus: sel ? (sel.online ? 'نشط' : 'خارج الخدمة') : '',
+      mDotStyle: 'width:10px;height:10px;border-radius:50%;background:' + (sel && !sel.online ? '#E5574B' : '#6FCF8E'),
+      mBio: sel && sel.bio ? sel.bio : 'لا يوجد تعريف مسجل لهذا العميل بعد.',
+      selRank: sel ? sel.rank : '',
+      selRole: sel ? sel.role : '',
+      selBio: sel ? sel.bio : '',
+      isViewing: !(s.editing && isCommand),
+      isEditing: s.editing && isCommand,
+      canEdit: isCommand && !s.editing,
+      startEdit: () => this.setState({ editing: true }),
+      cancelEdit: () => this.setState({ editing: false }),
+      saveEdit: (e) => {
+        e.preventDefault();
+        const f = new FormData(e.target);
+        const id = this.state.selectedId;
+        this.setState({
+          agents: this.state.agents.map((x) => x.id === id ? Object.assign({}, x, { rank: get(f, 'rank') || x.rank, role: get(f, 'role'), bio: get(f, 'bio') }) : x),
+          editing: false
+        });
+      },
+      agentsCount: s.agents.filter((x) => !x.vacant || x.group !== 'vac').filter((x) => !x.vacant).length,
+      vacantCount: s.agents.filter((x) => x.vacant).length,
+      roster: (() => {
+        const groups = [
+          ['hc', 'HIGH COMMAND', 'القيادة العليا'],
+          ['off', 'COMMAND & FIELD LIEUTENANTS', 'الضباط والمشرفون الميدانيون'],
+          ['ops', 'FIELD OPERATIVES', 'العملاء الميدانيون'],
+          ['vac', 'VACANT POSITIONS', 'المناصب الشاغرة']
+        ];
+        const out = [];
+        groups.forEach((g) => {
+          const items = s.agents.filter((x) => x.group === g[0]);
+          if (!items.length) return;
+          out.push({ isHeader: true, isCard: false, eyebrow: g[1], title: g[2] });
+          items.forEach((a) => {
+            out.push({
+              isHeader: false,
+              isCard: true,
+              code: a.code,
+              name: a.vacant ? 'VACANT · شاغر' : a.name,
+              rank: a.rank,
+              role: a.role,
+              hasRole: !!a.role,
+              wing: a.wing || 'يُعبّأ لاحقاً',
+              cardStyle: 'box-sizing:border-box;border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0;background:' + (a.vacant ? '#10141A' : (a.group === 'hc' ? 'linear-gradient(160deg,#1C1F23,#14181F)' : '#14181F')) + ';border:1px ' + (a.vacant ? 'dashed #34404D' : (a.group === 'hc' ? 'solid #7A6A3F' : 'solid #232A33')),
+              statusLabel: a.vacant ? 'شاغر' : (a.online ? 'نشط' : 'خارج الخدمة'),
+              dotStyle: 'width:10px;height:10px;border-radius:50%;background:' + (a.vacant ? '#5B6470' : (a.online ? '#6FCF8E' : '#E5574B')),
+              canOpen: !a.vacant,
+              open: () => this.setState({ selectedId: a.id, editing: false }),
+              canManage: isCommand && !a.vacant,
+              toggle: () => this.setState({ agents: this.state.agents.map((x) => x.id === a.id ? Object.assign({}, x, { online: !x.online }) : x) }),
+              remove: () => this.setState({ agents: this.state.agents.filter((x) => x.id !== a.id) })
+            });
+          });
+        });
+        return out;
+      })(),
+      ops: dm('ops', s.ops),
+      opsEmpty: s.ops.length === 0, archiveEmpty: s.archive.length === 0, informantsEmpty: s.informants.length === 0, hotspotsEmpty: s.hotspots.length === 0, targetsEmpty: s.targets.length === 0, vehiclesEmpty: s.vehicles.length === 0,
+      archive: dm('archive', s.archive),
+      informants: dm('informants', s.informants),
+      hotspots: dm('hotspots', s.hotspots),
+      targets: s.targets.map((t) => Object.assign({}, t, {
+        noImg: !t.img,
+        show: mkI('targets', t),
+        dangerStyle: 'align-self:flex-start;font-size:12px;padding:3px 10px;border-radius:999px;' +
+          (t.danger === 'عالية' ? 'background:#2E1517;color:#E5574B' : 'background:#2B2415;color:#E3B04B')
+      })),
+      vehicles: dm('vehicles', s.vehicles),
+      addArchive: add('archive', (f) => get(f, 'title') ? { title: get(f, 'title'), summary: get(f, 'summary') || 'لا يوجد ملخص' } : null),
+      addAgent: add('agents', (f) => get(f, 'name') ? { code: get(f, 'code') || '—', name: get(f, 'name'), rank: get(f, 'rank') || 'Field Agent', role: get(f, 'role'), wing: 'All Field Wings', group: get(f, 'group') || 'ops', online: true, vacant: false } : null),
+      addOp: add('ops', (f) => get(f, 'name') ? { name: get(f, 'name'), goal: get(f, 'goal') || 'لم يُحدد', agents: get(f, 'agents') || 'غير محدد' } : null),
+      addInformant: add('informants', (f) => get(f, 'alias') ? { alias: get(f, 'alias'), field: get(f, 'field') || 'غير محدد', handler: (get(f, 'handler') || s.userId).toUpperCase() } : null),
+      addHotspot: add('hotspots', (f) => get(f, 'place') ? { place: get(f, 'place'), area: get(f, 'area') || 'غير محدد', reason: get(f, 'reason') || 'غير محدد' } : null),
+      addTarget: add('targets', (f) => get(f, 'alias') ? { alias: get(f, 'alias'), desc: get(f, 'desc') || 'لا توجد أوصاف', danger: get(f, 'danger') === 'عالية' ? 'عالية' : 'متوسطة' } : null),
+      addVehicle: add('vehicles', (f) => get(f, 'model') ? { model: get(f, 'model'), color: get(f, 'color') || 'غير محدد', mods: get(f, 'mods') || 'لا توجد', driver: get(f, 'driver') || 'غير معروف' } : null)
+    };
+  }
+}
+</script>
+</body>
+</html>
