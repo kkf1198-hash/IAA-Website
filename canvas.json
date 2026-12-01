@@ -1,0 +1,33 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 880,
+      "y": 0,
+      "w": 1360,
+      "h": 1500,
+      "title": "الصفحة الرئيسية",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Artboard-iv0m.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 800,
+      "h": 600,
+      "title": "Artboard 1",
+      "handmade": true
+    }
+  ],
+  "launch": {
+    "view": "focused",
+    "file": "Main.dc.html"
+  },
+  "pages": [
+    {
+      "id": "page-1",
+      "name": "Page 1"
+    }
+  ]
+}
